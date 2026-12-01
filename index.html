@@ -24,7 +24,7 @@ const EV=[
   {date:'2027-03-02', label:'방학 뒤', card:'메디컬코리아 2027 확인',  stage:null, title:'메디컬코리아 2027 일정 확인', sub:'보건산업진흥원 공고 확인 → 일반 참관 등록 (3월 코엑스, 휴진일에 방문)'}
 ];
 // 매달 10일 '현황판 지난달 숫자 반영'은 자동으로 붙음(다음 2회). 날짜는 'YYYY-MM-DD'.
-var BOARD_DONE='2026-10'; // 현황판에 반영이 끝난 마지막 달 — board.html 갱신할 때 같이 올림
+var BOARD_DONE='2026-11'; // 현황판에 반영이 끝난 마지막 달 — board.html 갱신할 때 같이 올림
 function monthly(){var t=new Date(),o=[];for(var i=0;i<4&&o.length<2;i++){var d=new Date(t.getFullYear(),t.getMonth()+i,10);if(d<new Date(t.toDateString()))continue;var pv=new Date(d.getFullYear(),d.getMonth()-1,1);if(pv.getFullYear()+'-'+String(pv.getMonth()+1).padStart(2,'0')<=BOARD_DONE)continue;var pm=((d.getMonth()+11)%12)+1;o.push({date:d,label:(d.getMonth()+1)+'/10',card:'현황판 '+pm+'월 숫자 반영',stage:null,title:'경영 현황판 '+pm+'월 숫자 반영',sub:'매출·처방 캡처, 투약 환자 수, 월별 초진 수'})}return o}
 EV.forEach(function(e){if(typeof e.date==='string'){var p=e.date.split('-');e.date=new Date(+p[0],+p[1]-1,+p[2])}});
 var ALL=EV.concat(monthly()).sort(function(a,b){return a.date-b.date});
@@ -363,7 +363,7 @@ button.item:active,a.item:active{transform:scale(.98)}
         <button class="app misc" data-view="geo"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg></span><span class="lbl">동네 지표</span></button>
       </div>
     </section>
-    <p class="foot">마지막 수정 2026.11.30 · v54</p>
+    <p class="foot">마지막 수정 2026.12.01 · v55</p>
   </div></main>
 </div>
 

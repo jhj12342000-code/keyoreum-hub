@@ -260,13 +260,6 @@ details.how .note{max-width:70ch;margin-top:6px}
   </section>
 
   <section class="sec">
-    <div class="sec-head"><h2>성장호르몬 신규 시작</h2><span class="note">성장호르몬 리스트의 본원 시작일 기준</span></div>
-    <div class="panel"><svg class="chart zoom" id="startChart" role="img" aria-label="월별 성장호르몬 신규 시작 환자 수"></svg>
-      <div class="legend"><span><i class="sw" style="background:var(--gh)"></i>월 신규 시작</span><span><i class="sw" style="background:var(--warn);height:3px;vertical-align:3px"></i>최근 3개월 평균</span></div>
-    </div>
-  </section>
-
-  <section class="sec">
     <div class="sec-head"><h2>초진 수와 성장호르몬 전환율</h2><span class="note">초진 = 골연령 X-ray 촬영 건수(재진은 안 찍음) · 전환율 = 신규 시작 ÷ 초진</span></div>
     <div class="panel"><svg class="chart zoom" id="baChart" role="img" aria-label="월별 초진 수와 성장호르몬 전환율"></svg>
       <div class="legend"><span><i class="sw" style="background:var(--other)"></i>초진(골연령 촬영)</span><span><i class="ln"></i>신규 시작(명) · 전환율(선)</span></div>
@@ -397,7 +390,7 @@ function drawRev(){
     s.appendChild(el('text',{x:v<0?x-8:x,y:v<0?y+5:y-10,'text-anchor':v<0?'end':'middle','font-size':nf,'font-weight':600,fill:css('--fg'),stroke:css('--surface'),'stroke-width':4,'paint-order':'stroke','stroke-linejoin':'round'},(v<0?'−':'')+W0(Math.abs(v))))});
 }
 function drawStarts(){
-  const s=document.getElementById('startChart');s.innerHTML='';const W=900,Hh=256,L=40,T=22,H=190;s.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
+  const s=document.getElementById('startChart');if(!s)return;s.innerHTML='';const W=900,Hh=256,L=40,T=22,H=190;s.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
   const idx=visIdx(SM.length),n=idx.length,val=i=>isNum(ST[i])?ST[i]:null;
   const nums=idx.map(val).filter(v=>v!=null);
   const max=Math.max(10,ceilTo(Math.max(0,...nums)*1.1,5));axisY(s,W,L,T,H,max,max>60?20:10);

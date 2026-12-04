@@ -72,12 +72,7 @@ const FIXP=[ // bep = 그 기간 손익분기 매출(만원). 순이익 = (매�
 const LABREF={from:'2027-01',g:1883,cut:0.28,mast:708,mastNow:779,mastShare:0.30,ige:105,oth:68.9}; // oth = 기준 달(2026-10)의 그 외 매출(백만) — 검사량이 그때의 몇 배인지 재는 기준
 const SIMBASE={active:220,ivNow:2,invest:8,payFrom:'2025-10',labFrom:'2026-12',cap:12,capPA:17,conv:10,days:20,vacGH:1.10,othBase:28.8,othPerBA:0.157,baPlan:{'2026-12':220,'2027-01':290,'2027-02':300},convBlend:10.5}; // cap = 하루 초진 한계(명), capPA = PA 있을 때(2027~), conv = 초진→시작 전환율(%), days = 월 진료일 // baPlan = 예상 초진(달:명, 2026-12-04 추정). 이 달들은 신규 시작 = (지난달 초진 + 이번 달 초진) ÷ 2 × convBlend%(최근 석 달 11.3%와 여름방학 9.8%의 중간)로 계산하고, 시나리오·슬라이더의 시작 인원은 그다음 달부터 적용. 실적이 들어오면 지난 달은 지웁니다. // vacGH = 방학 달 성장호르몬 1명당 매출 배수(여름 실측 1.2배의 절반만 반영) · othBase/othPerBA = 그 외 매출 = 28.8 + 0.157 × 초진(백만, 2026.5~11 실적으로 맞춘 식) // labFrom = 원내 검사 가동 시작 달('2027-01' 식). 정해지기 전(null)에는 시뮬레이션 순이익도 실적과 같은 식 // payFrom = 투자 회수를 세기 시작하는 달(개원 뒤 첫 정상 영업월부터의 순이익을 모두 회수로 셈)
 // 분석 칸 맨 아래에 그대로 보여주는 손으로 쓴 메모(자동 계산 아님). 실적이 나오면 지우거나 고칩니다. [제목, [줄...]]
-const MEMO=['겨울방학 예상 (2026.12.1 추정 · 여름방학 기준)',[
- '<b>전제</b>: 초진 12월 250명 · 1월 300명 · 2월 300명. 신규 시작은 22 · 29 · 32명(여름 전환율 9.8%와 최근 석 달 11.3%의 중간).',
- '<b>예상 매출</b>: 12월 약 2.8억(2.7~2.85억), 1월 약 3.1억(2.85~3.4억), 2월 약 3.25억(3.05~3.4억). 성장호르몬은 1.95억 · 2.3억 · 2.45억, 그 외는 6,900만 · 6,500만 · 6,600만.',
- '<b>여름에 본 것</b>: 성장호르몬 매출은 6→9월 석 달에 +72%(1.00억 → 1.72억), 그 뒤 10~11월은 신규 42명에도 제자리. 투약 환자 1명당 매출은 방학 달 약 88만, 학기 중 약 75만. 그 외 매출은 초진 1명당 약 16만씩 따라 움직임.',
- '<b>범위</b>: 아래쪽은 1명당 매출이 학기 중 수준에 머무는 경우, 위쪽은 여름처럼 방학에 오르는 경우. 여름의 상승이 방학 효과인지 2달분 처방 전환의 일회성인지는 구분되지 않음 — 12월 성장호르몬 매출이 1.9억을 넘으면 위쪽.',
- '<b>참고</b>: 1월부터 검사 수가 인하·MAST 몫 축소로 그 외 매출 약 1,300만 감소를 반영. 초진 300명은 하루 15명이라 8월처럼 전환율이 떨어질 수 있음. 이후 12.4에 초진 예상을 220 · 290 · 300명으로 고쳐 2027 시뮬레이션에 넣음: 신규 시작 20 · 27 · 31명, 매출 12월 2.71억 · 1월 2.88억 · 2월 3.12억.']];
+const MEMO=null; // 예: ['제목',['첫 줄','둘째 줄']]
 // LATEST_LABEL('2026년 9월')은 MK 마지막 값에서 자동으로 만들어집니다.
 // ===== 갱신 블록 끝 — 아래는 건드리지 않는 코드 =====
 </script>
@@ -275,8 +270,8 @@ details.how .note{max-width:70ch;margin-top:6px}
     <summary class="sec-head"><h2>2027 시뮬레이션</h2><span class="note">조건을 바꾸면 바로 다시 계산 · 세전 추정</span></summary>
     <div class="panel sim">
       <div class="chips" role="group" aria-label="시나리오">
-        <button class="chip" type="button" data-p="low" aria-pressed="true">보수</button>
-        <button class="chip" type="button" data-p="base">기본</button>
+        <button class="chip" type="button" data-p="low">보수</button>
+        <button class="chip" type="button" data-p="base" aria-pressed="true">기본</button>
         <button class="chip" type="button" data-p="high">낙관</button>
       </div>
       <div class="ctl">
@@ -293,7 +288,7 @@ details.how .note{max-width:70ch;margin-top:6px}
       <div class="legend"><span><i class="sw" style="background:var(--gh)"></i>실제 매출</span><span><i class="sw" style="background:var(--proj)"></i>시뮬레이션 매출</span><span><i class="ln"></i>추정 순이익</span></div>
       <div class="tbl"><table id="simTbl"></table></div>
       <details class="how"><summary>ⓘ 시뮬레이션 계산 방법</summary>
-        <div class="note">신규 시작: 2026년 12월~2027년 2월은 예상 초진 220 · 290 · 300명에서 계산합니다 — (지난달 초진 + 이번 달 초진) ÷ 2 × 10.5%(최근 석 달 11.3%와 여름방학 9.8%의 중간). 이 석 달은 어느 시나리오에서나 같고, 위 조절 칸의 시작 인원은 3월부터 적용됩니다. 통장 순잔액 = 들어오는 통장과 나가는 통장을 합친 금액. 2026년 11월 말 약 −7,900만원에서 출발해 매달 순이익을 더하고, 큰 지출(2027년 3월 그로트로핀 1.5억, 5월 종합소득세 1,000만)을 뺐습니다. 순이익은 세전 추정이고 원장님이 가져가는 돈(생활비·동업 분배)은 빼지 않았으니, 그만큼 실제 잔액은 낮습니다. 성장호르몬: 활성 환자 = 전달 + 신규 시작 − 중단 − 치료 종료(18개월 전 시작 환자). 매출 = 활성 환자 × 1명당 월 매출(마지막 실적 달의 성장호르몬 매출 ÷ 활성 환자로 역산), 방학 달 +10%(여름방학에 본 상승의 절반). 신규 시작은 방학 달에 늘고, 2027년부터 PA 효과를 더합니다. 단 신규 시작은 하루 초진 한계(12명, PA가 있는 2027년부터 17명) × 월 20일 × 전환율 10%(최근 실제 전환율)를 넘지 못하게 잘라서, 표에 '한계'로 표시합니다. 사춘기 지연제는 월 40만원씩 증가. 그 외(진찰·검사)는 초진 수를 따라갑니다: 월 2,880만 + 초진 1명당 15.7만(2026년 5~11월 실적으로 맞춘 식), 초진 = 신규 시작 ÷ 전환율. 수액은 12월 광고 시작 후 7개월에 걸쳐 목표 하루 환자까지 늘며 객단가 10만원·월 21일. 순이익 = 2026년 11월까지는 실적과 같은 식으로 (매출 − 손익분기) × 50%, 4억 초과분은 48%. 원내 검사를 가동하는 2026년 12월부터는 성장호르몬·사춘기 지연제 매출 × 50% + 그 외(검사·수액) 매출 × 70% − 고정비(손익분기 × 50%), 4억 초과분은 2% 차감. 2027년 1월부터는 검체검사 제도 개편을 넣었습니다(2026년 10월 씨젠 명세 기준, 그 외 매출 규모에 비례): 급여 검사 수가 평균 28% 인하로 월 약 527만, 계속 위탁하는 MAST는 의원 몫이 검사료의 30%(기본 25% + 조건부 절반)로 줄어 월 약 626만 매출 감소 — 순이익으로는 월 약 920만 감소. IgE는 MAST에 들어 있어 2026년 12월부터 따로 내지 않습니다(월 약 105만). 기본값은 보수 시나리오. 확장 후 임대료 +200만·임상병리사 +280만은 PA·원내 검사 전환으로 만회되는 것으로 보고 손익분기 1.2억을 유지했습니다. 원금 회수 = 투자금 8억(개원 5억 + 확장 3억)에 대해, 2025년 10월부터의 순이익(실적 + 시뮬레이션) 누적이 8억에 닿는 달.</div>
+        <div class="note"><ul style="margin:6px 0 0;padding-left:18px"><li style="margin-bottom:6px">신규 시작: 2026년 12월~2027년 2월은 예상 초진 220 · 290 · 300명에서 계산합니다 — (지난달 초진 + 이번 달 초진) ÷ 2 × 10.5%(최근 석 달 11.3%와 여름방학 9.8%의 중간). 이 석 달은 어느 시나리오에서나 같고, 위 조절 칸의 시작 인원은 3월부터 적용됩니다.</li><li style="margin-bottom:6px">통장 순잔액 = 들어오는 통장과 나가는 통장을 합친 금액. 2026년 11월 말 약 −7,900만원에서 출발해 매달 순이익을 더하고, 큰 지출(2027년 3월 그로트로핀 1.5억, 5월 종합소득세 1,000만)을 뺐습니다. 순이익은 세전 추정이고 원장님이 가져가는 돈(생활비·동업 분배)은 빼지 않았으니, 그만큼 실제 잔액은 낮습니다.</li><li style="margin-bottom:6px">성장호르몬: 활성 환자 = 전달 + 신규 시작 − 중단 − 치료 종료(18개월 전 시작 환자). 매출 = 활성 환자 × 1명당 월 매출(마지막 실적 달의 성장호르몬 매출 ÷ 활성 환자로 역산), 방학 달 +10%(여름방학에 본 상승의 절반).</li><li style="margin-bottom:6px">신규 시작은 방학 달에 늘고, 2027년부터 PA 효과를 더합니다. 단 신규 시작은 하루 초진 한계(12명, PA가 있는 2027년부터 17명) × 월 20일 × 전환율 10%(최근 실제 전환율)를 넘지 못하게 잘라서, 표에 '한계'로 표시합니다.</li><li style="margin-bottom:6px">사춘기 지연제는 월 40만원씩 증가.</li><li style="margin-bottom:6px">그 외(진찰·검사)는 초진 수를 따라갑니다: 월 2,880만 + 초진 1명당 15.7만(2026년 5~11월 실적으로 맞춘 식), 초진 = 신규 시작 ÷ 전환율.</li><li style="margin-bottom:6px">수액은 12월 광고 시작 후 7개월에 걸쳐 목표 하루 환자까지 늘며 객단가 10만원·월 21일.</li><li style="margin-bottom:6px">순이익 = 2026년 11월까지는 실적과 같은 식으로 (매출 − 손익분기) × 50%, 4억 초과분은 48%. 원내 검사를 가동하는 2026년 12월부터는 성장호르몬·사춘기 지연제 매출 × 50% + 그 외(검사·수액) 매출 × 70% − 고정비(손익분기 × 50%), 4억 초과분은 2% 차감.</li><li style="margin-bottom:6px">2027년 1월부터는 검체검사 제도 개편을 넣었습니다(2026년 10월 씨젠 명세 기준, 그 외 매출 규모에 비례): 급여 검사 수가 평균 28% 인하로 월 약 527만, 계속 위탁하는 MAST는 의원 몫이 검사료의 30%(기본 25% + 조건부 절반)로 줄어 월 약 626만 매출 감소 — 순이익으로는 월 약 920만 감소.</li><li style="margin-bottom:6px">IgE는 MAST에 들어 있어 2026년 12월부터 따로 내지 않습니다(월 약 105만).</li><li style="margin-bottom:6px">처음 열면 기본 시나리오가 선택돼 있습니다.</li><li style="margin-bottom:6px">확장 후 임대료 +200만·임상병리사 +280만은 PA·원내 검사 전환으로 만회되는 것으로 보고 손익분기 1.2억을 유지했습니다.</li><li style="margin-bottom:6px">원금 회수 = 투자금 8억(개원 5억 + 확장 3억)에 대해, 2025년 10월부터의 순이익(실적 + 시뮬레이션) 누적이 8억에 닿는 달.</li></ul></div>
       </details>
     </div>
   </details>
@@ -336,7 +331,7 @@ function model(i){const R=REV[i]*100,G=GH[i]*100,P=PUB[i]*100,O=R-G-P;
   const B=fp.bep||12000; // 손익분기 매출(만원): 인원이 적던 2026.4까지 1억, 7월~ 1.2억
   const one=NETADJ[MK[i]]||null;
   const net=(R<=40000?(R-B)*0.5:(40000-B)*0.5+(R-40000)*0.48)+(one?one[0]:0);
-  const adj=(R-net+(one?one[0]:0))-(vs+fs); // 항목별 비용과 순이익식의 차이 → 비용표에 '기타·미분류'로 표시해 합계를 맞춤
+  const adj=(R-net+(one?one[0]:0))-(vs+fs); // 항목별 비용과 순이익식의 차이 → 비용표에서 비용 합계 아래 한 줄로 따로 표시
   return {R,G,P,O,v,vs,fs,adj,net,fp,grp,one}}
 const W0=v=>Math.round(v).toLocaleString('ko-KR');
 const PREP=i=>MK[i]==='2025-09'; // 개원 준비 달(9.30 하루 진료) — 매출·순이익 숫자 대신 '개원 준비'로 표시
@@ -473,7 +468,6 @@ function analysis(){
     if(vs!=null)t+=`, 환자 ${W0(vs)}명`+(pv?` (${sgn(Math.round((vs-pv)/pv*100))}%)`:'');
     rows.push(`<li>${t}</li>`);
   }
-  out.push(`<h3>최근 3개월</h3><ul>${rows.join('')}</ul>`);
   // 2. 매출 구조
   const r0=REV[B],rL=REV[L],gr=GH[B]?GH[L]/GH[B]:0,rr=r0?rL/r0:0;
   out.push(`<h3>매출 구조</h3><p>첫 정상 영업월 ${ml(B)} 비중은 ${share(B)}, ${ml(L)} 비중은 ${share(L)}. 총매출이 ${fmt(rr,1)}배 되는 동안 성장호르몬은 ${fmt(gr,1)}배로, 성장을 ${gr>rr?'성장호르몬이 끌었습니다':'성장호르몬보다 다른 항목이 끌었습니다'}. 그 외(진찰·검사·수액) 매출은 최근 6개월 ${(()=>{const a=[];for(let i=Math.max(0,L-5);i<=L;i++)a.push(oth(i));return money(Math.min(...a))+'~'+money(Math.max(...a))})()} 사이로, 성장호르몬만큼 늘지는 않았습니다. 환자 1명당 월 매출은 ${visAt(B)&&visAt(L)?W0(REV[B]*100/visAt(B))+'만 → '+W0(REV[L]*100/visAt(L))+'만':'계산 불가'}.</p>`);
@@ -482,11 +476,10 @@ function analysis(){
     if(have.length>=2){const li=have[have.length-1],pi=have[have.length-2],pd=i=>REV[i]*100/DAYS[i],pv=i=>visAt(i)?visAt(i)/DAYS[i]:null;
       let t=have.map(i=>`${M[i]} ${DAYS[i]}일·${W0(pd(i))}만`).join(', ')+'. ';
       t+=`${M[li]}은 전월 대비 하루 매출 ${sgn(Math.round((pd(li)/pd(pi)-1)*100))}%`+(pv(li)&&pv(pi)?`, 하루 환자 ${sgn(Math.round((pv(li)/pv(pi)-1)*100))}%`:'')+'. 휴진이나 연휴가 낀 달은 월 합계가 아니라 이 숫자로 추세를 보는 게 맞습니다.';
-      out.push(`<h3>진료일 하루당</h3><p>${t}</p>`)}}
+      }}
   // 3. 성장호르몬 패턴
   const a0=act(B),aL=act(L);
-  let gh=`활성 환자(누적 신규) ${ml(B)} ${a0}명 → ${ml(L)} ${aL}명, 1명당 월 매출 ${a0?W0(GH[B]*100/a0):'-'}만 → ${aL?W0(GH[L]*100/aL):'-'}만. `;
-  gh+=Math.abs(GH[L]*100/aL-GH[B]*100/a0)<15?'단가는 거의 그대로이고 환자 수가 쌓인 것이 성장의 전부입니다. ':'단가 변화도 함께 있었습니다. ';
+  let gh=`누적 시작 ${ml(B)} ${a0}명 → ${ml(L)} ${aL}명. 지금 투약 중인 환자는 약 ${SIMBASE.active}명으로 보고, 1명당 월 매출은 ${W0(GH[L]*100/SIMBASE.active)}만입니다(2027 시뮬레이션과 같은 기준). `;
   if(n>=6){const od=[],ev=[];for(let i=Math.max(1,L-5);i<=L;i++){(mon(i)%2?od:ev).push(GH[i]-GH[i-1])}
     const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,ao=avg(od),ae=avg(ev);
     if(ao>0&&ae>0&&(ao>ae*2||ae>ao*2)){const big=ao>ae?'홀수':'짝수',small=ao>ae?'짝수':'홀수',nextOdd=(mon(L)+1)%2===1;
@@ -535,7 +528,7 @@ function analysis(){
   // 6. 약제
   if(DRUG.length){const tot=DRUG.reduce((a,d)=>a+d[1],0),sorted=[...DRUG].sort((a,b)=>b[1]-a[1]);
     const known=DRUG.filter(d=>d[2]!=null),wm=known.reduce((a,d)=>a+d[1]*d[2],0)/known.reduce((a,d)=>a+d[1],0);
-    out.push(`<h3>${M[L]} 약제 비중</h3><p>${sorted.map(d=>`${d[0].replace(/\s*\(.*\)/,'')} ${pct(d[1],tot)}%`).join(' · ')}. 가중 이익률 약 ${Math.round(wm*100)}%. 약제별 추이는 이전 달 처방별 통계가 들어오면 비교됩니다.</p>`)}
+    }
   box.innerHTML=out.join('');
 }
 function tables(){
@@ -545,13 +538,13 @@ function tables(){
   const t=document.getElementById('drugTbl');
   if(!DRUG.length){t.innerHTML='<tbody><tr><td>약제 데이터 미입력</td></tr></tbody>';return}
   let tot=0,tp=0;const mx=Math.max(...DRUG.map(d=>d[1]));
-  let h=`<thead><tr><th>약제</th><th>${lm} 매출 (만원)</th><th class="x">비중</th><th>이익률</th><th class="x">추정 이익 (만원)</th><th class="x">처방 횟수</th></tr></thead><tbody>`;
+  let h=`<thead><tr><th>약제</th><th>${lm} 매출 (만원)</th><th class="x">비중</th><th>이익률</th><th>추정 이익 (만원)</th><th class="x">처방 횟수</th></tr></thead><tbody>`;
   const sum=DRUG.reduce((a,d)=>a+d[1],0);
   const known=DRUG.filter(d=>d[2]!=null).reduce((a,d)=>a+d[1],0); // 이익률 미정 약제는 이익률 계산에서 뺌
   for(const [n,v,m,c] of DRUG){const pr=m==null?null:v*m;tot+=v;if(pr)tp+=pr;
     const cls=m==null?'':(m>=0.45?'hi':(m<0.3?'lo':''));
-    h+=`<tr><td class="nm">${n.replace(/\s*(\(.+\))$/,' <small>$1</small>')}</td><td>${W0(v*100)}<span class="bar x" style="width:${mx>0?Math.round(v/mx*80):0}px"></span></td><td class="x">${sum>0?Math.round(v/sum*100):0}%</td><td><span class="pill ${cls}">${m==null?'미정':Math.round(m*1000)/10+'%'}</span></td><td class="x">${pr==null?'–':W0(pr*100)}</td><td class="x">${c??'–'}</td></tr>`}
-  h+=`</tbody><tfoot><tr><td>합계</td><td>${W0(tot*100)}</td><td class="x">100%</td><td>${known>0?fmt(tp/known*100)+'%':'–'}</td><td class="x">${W0(tp*100)}</td><td class="x">${DRUG.reduce((a,d)=>a+(isNum(d[3])?d[3]:0),0)}</td></tr></tfoot>`;
+    h+=`<tr><td class="nm">${n.replace(/\s*(\(.+\))$/,' <small>$1</small>')}</td><td>${W0(v*100)}<span class="bar x" style="width:${mx>0?Math.round(v/mx*80):0}px"></span></td><td class="x">${sum>0?Math.round(v/sum*100):0}%</td><td><span class="pill ${cls}">${m==null?'미정':Math.round(m*1000)/10+'%'}</span></td><td>${pr==null?'–':W0(pr*100)}</td><td class="x">${c??'–'}</td></tr>`}
+  h+=`</tbody><tfoot><tr><td>합계</td><td>${W0(tot*100)}</td><td class="x">100%</td><td>${known>0?fmt(tp/known*100)+'%':'–'}</td><td>${W0(tp*100)}</td><td class="x">${DRUG.reduce((a,d)=>a+(isNum(d[3])?d[3]:0),0)}</td></tr></tfoot>`;
   t.innerHTML=h;
 }
 function workDays(i){const [y,mo]=MK[i].split('-').map(Number);let n=0;for(let d=new Date(y,mo-1,1);d.getMonth()===mo-1;d.setDate(d.getDate()+1)){const w=d.getDay();if(w>=2&&w<=6)n++}return n}
@@ -597,8 +590,8 @@ function showMonth(i){
    <tr><td>− 임대료 (관리비 포함)${gtag(rent)}</td><td>${W0(sm(rent))}</td></tr>
    <tr class="grp" data-g="o"><td>− 그 외 고정비${gtag(etc)} <span class="tg">▾</span></td><td>${W0(sm(etc))}</td></tr>
    ${sub('o',etc)}
-   ${PREP(i)?'':`<tr><td>− 기타·미분류 (순이익식과 차이)</td><td>${m.adj<0?'−'+W0(-m.adj):W0(m.adj)}</td></tr>`}
-   <tr class="sum"><td>비용 합계</td><td>${W0(m.vs+m.fs+(PREP(i)?0:m.adj))}</td></tr>
+   <tr class="sum"><td>비용 합계 (항목별)</td><td>${W0(m.vs+m.fs)}</td></tr>
+   ${PREP(i)||Math.round(m.adj)===0?'':`<tr><td>순이익식과 항목 합계의 차이 <small style="color:var(--muted)">(식이 비용을 ${m.adj<0?'더 적게':'더 많이'} 봄)</small></td><td>${m.adj<0?'+'+W0(-m.adj):'−'+W0(m.adj)}</td></tr>`}
    ${m.one?`<tr><td>일회성 반영: ${m.one[1]}</td><td>${m.one[0]<0?'−':'+'}${W0(Math.abs(m.one[0]))}</td></tr>`:''}
    <tr class="res"><td>추정 순이익 (식 기준${m.one?' + 일회성':''})</td><td>${PREP(i)?'개원 준비':(m.net<0?'−'+W0(-m.net):W0(m.net))}</td></tr></tbody></table></div>
   <div class="note" id="mnote">${note(i)}</div>
@@ -607,14 +600,14 @@ function showMonth(i){
 }
 document.getElementById('upd').innerHTML='최근 반영<br>'+LATEST_LABEL;
 (function(){const c=document.getElementById('chips');
-  M.map((m,i)=>[m,i]).reverse().forEach(([m,i])=>{const b=document.createElement('button');b.className='chip';b.dataset.i=i;b.textContent=m;b.onclick=()=>showMonth(i);c.appendChild(b)});
+  M.map((m,i)=>[m,i]).reverse().forEach(([m,i])=>{const b=document.createElement('button');b.className='chip';b.dataset.i=i;b.textContent=(MK[i].slice(0,4)!==MK[MK.length-1].slice(0,4)?MK[i].slice(2,4)+'.':'')+m;b.onclick=()=>showMonth(i);c.appendChild(b)});
   const hm=/^m(1[0-2]|[1-9])$/.exec((location.hash||'').slice(1));let i=hm?Math.min(+hm[1],M.length)-1:M.length-1;showMonth(i);
   if(hm)setTimeout(()=>document.getElementById('monthly').scrollIntoView(),50);
   document.addEventListener('click',e=>{const a=e.target.closest('a[data-m]');if(a){e.preventDefault();showMonth(+a.dataset.m);document.getElementById('monthly').scrollIntoView({behavior:'smooth'})}});
 })();
 // ===== 2027 시뮬레이션 =====
 const SIMP={low:{start:22,season:20,pa:5,drop:5,iv:5,bep:12000},base:{start:25,season:25,pa:10,drop:4,iv:8,bep:12000},high:{start:28,season:30,pa:15,drop:3,iv:10,bep:12000}};
-let simP={...SIMP.low};
+let simP={...SIMP.base};
 function simRun(p){
   const L=LAST,k0=MK[L],y0=+k0.slice(0,4),m0=+k0.slice(5,7),VAC=[12,1,2,7,8];
   const hist=ST.slice(0,L+1+ST_OFFSET),out=[];let A=SIMBASE.active,kk=0,pBA=isNum(BA[L])?BA[L]:null;
@@ -667,7 +660,7 @@ function drawSim(){
   const dec26=r.find(o=>o.y===2026&&o.m===12),ym=o=>`${String(o.y).slice(2)}년 ${o.m}월`;
   const money=v=>v>=100?fmt(v/100,2)+'<small>억</small>':W0(v*100)+'<small>만</small>';
   document.getElementById('simKpi').innerHTML=
-   (dec26?`<div class="kpi"><span class="k">26년 12월 매출</span><span class="v">${money(dec26.R)}</span><span class="d flat">원장님 예상 3억</span></div>`:'')+
+   (dec26?`<div class="kpi"><span class="k">26년 12월 매출</span><span class="v">${money(dec26.R)}</span><span class="d flat">${M[LAST]} 실적 ${money(REV[LAST])}</span></div>`:'')+
    `<div class="kpi"><span class="k">2027년 총매출</span><span class="v">${fmt(tR/100,1)}<small>억</small></span><span class="d flat">월평균 ${fmt(tR/1200,2)}억</span></div>`+
    `<div class="kpi"><span class="k">2027년 순이익 (세전)</span><span class="v">${fmt(tN/10000,1)}<small>억</small></span><span class="d flat">월평균 ${fmt(tN/120000,2)}억</span></div>`+
    `<div class="kpi"><span class="k">투자금 ${SIMBASE.invest}억 회수</span><span class="v">${hit?'약 '+(r.indexOf(hit)+1)+'개월 뒤':'2028년 이후'}</span><span class="d flat">개원 5억 + 확장 3억</span></div>`;

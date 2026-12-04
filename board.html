@@ -280,25 +280,9 @@ details.how .note{max-width:70ch;margin-top:6px}
     </div>
   </section>
 
-  <section class="sec">
-    <div class="sec-head"><h2>신규 1명당 마케팅비</h2><span class="note">월 마케팅비 ÷ 성장호르몬 신규 시작 · 단위 만원</span></div>
-    <div class="panel">
-      <div class="kpis" id="mktKpi" style="margin-bottom:10px"></div>
-      <svg class="chart zoom" id="mktChart" role="img" aria-label="월별 성장호르몬 신규 시작 1명당 마케팅비"></svg>
-      <div class="legend"><span><i class="sw" style="background:var(--gh)"></i>최근 달</span><span><i class="sw" style="background:var(--gh-soft)"></i>시작 1명당 마케팅비</span></div>
-    </div>
-  </section>
-
   <details class="sec fold" id="foldDrug">
     <summary class="sec-head"><h2 id="drugH">성장호르몬 약제별 매출과 이익</h2><span class="note" id="drugNote">이익률은 원장님이 알려주신 약제별 값</span></summary>
     <div class="panel tbl"><table id="drugTbl"></table></div>
-  </details>
-
-  <details class="sec fold" id="foldProj">
-    <summary class="sec-head"><h2>월매출 예상 경로</h2><span class="note">현재부터 1년 뒤까지 · 점선은 2027 시뮬레이션 기본 시나리오</span></summary>
-    <div class="panel"><svg class="chart zoom" id="projChart" role="img" aria-label="실제 월매출과 1년 뒤까지의 예상 월매출"></svg>
-      <div class="legend"><span><i class="sw" style="background:var(--gh)"></i>실제 월매출</span><span><i class="sw" style="background:var(--proj)"></i>예상 월매출</span></div>
-    </div>
   </details>
 
   <details class="sec fold" id="foldSim">
@@ -454,7 +438,7 @@ function drawBA(){
       s.appendChild(el('text',{x:p[0],y:Y(p[1])-9,'text-anchor':'middle','font-size':last?pf+2:pf,'font-weight':last?700:600,fill:css('--gh')},Math.round(p[1]*100)+'%'))});}
 }
 function drawProj(){
-  const s=document.getElementById('projChart');s.innerHTML='';const W=900,Hh=278,L=44,T=26,H=206;s.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
+  const s=document.getElementById('projChart');if(!s)return;s.innerHTML='';const W=900,Hh=278,L=44,T=26,H=206;s.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
   // 가로 위치: 0 = 2026-01 기준 개월 수. 현재(마지막 실적) 3개월 전부터 1년 뒤까지만 그림.
   const mIdx=(k,i)=>k?(+k.slice(0,4)-2026)*12+(+k.slice(5,7))-1:i;
   const all=REV.map((v,i)=>[mIdx(MK[i],i),v/100]).filter(q=>isNum(q[1]));

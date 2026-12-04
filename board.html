@@ -37,7 +37,8 @@ const CASH={start:-7900,asof:'2026-11',out:{'2027-05':[1000,'종합소득세']},
 const NETADJ={'2026-11':[690,'씨젠 무료 달 · 검사비 약 890만 → 200만']};
 // 고정비(만원/월) 구간: 각 달은 from이 그 달 이하인 구간 중 가장 최근 것을 씁니다(과거 달은 안 바뀜).
 // 항목 = [이름, 만원, 묶음('rent' 임대료 | 'pay' 인건비 | 'etc' 그 외), 표시('추정' 등, 없으면 생략)]
-const FIXP=[ // bep = 그 기간 손익분기 매출(만원). 순이익 = (매출−bep)×50%, 4억 초과분 48%. 항목별 비용은 참고용
+const ITEM_FROM='2026-11'; // 이 달부터 실적 순이익을 항목별(매출 종류별 원가율 + 고정비)로 계산. 그 전 달은 예전 50% 식 그대로(그때 고정비 항목은 추정이라 기록을 바꾸지 않음)
+const FIXP=[ // 기간별 고정비 항목(만원). 순이익 = 매출 − 약값·재료·수수료(RATE) − 이 고정비. bep는 그 기간 손익분기 참고값(계산에는 안 씀)
  {from:'2025-09',bep:10000,items:[ // 개원 준비·초기(2025.9.30 개원). 간호사 2명
   ['임대료 (관리비 포함)',1000,'rent'],
   ['직원 인건비 (2명 · 간호사 2 · 세후 300씩, 4대보험·퇴직금 포함 1인 약 420)',840,'pay','추정'],
@@ -63,11 +64,11 @@ const FIXP=[ // bep = 그 기간 손익분기 매출(만원). 순이익 = (매�
   ['직원 인건비 (6명 · 간호사 4·방사선사·행정실장 · 세후 300씩, 4대보험·퇴직금 포함 1인 약 420)',2520,'pay','추정'],['인센티브',160,'pay'],
   ['마케팅',600,'etc'],['대출 상환',200,'etc'],['소모품·운영비 (세무·보험·전기 등)',400,'etc','추정'],
   ['뷰노 골연령 판독',250,'etc'],['차트·소방·캡스 등 고정비',200,'etc']]},
- {from:'2026-11',bep:12000,items:[ // 옆호실(219호) 확장 · 임상병리사 +280 · 인센티브 규칙 변경. 손익분기는 1.2억으로 확정(원장님 2026-12-04) — 앞으로 바꾸지 않음
+ {from:'2026-11',bep:12000,items:[ // 옆호실(219호) 확장 · 임상병리사 +280 · 인센티브 규칙 변경. 손익분기는 1.2억으로 확정(원장님 2026-12-04) — 소모품·운영비를 400으로 잡아 항목별 계산의 손익분기(고정비 ÷ 매출 1원당 남는 비율)가 1.2억이 되게 맞춤
   // 임대료(원장님 2026-12-04): 220·221호 480 + 219호 210 = 690, VAT 10% 별도(면세 사업자라 환급 없음) → 759, 관리비 약 150 → 909
   ['임대료 (관리비 포함)',909,'rent'],
   ['직원 인건비 (7명 · 간호사 4·방사선사·임상병리사·행정실장 · 세후 300씩(임상병리사 280), 4대보험·퇴직금 포함 1인 약 420(임상병리사 약 390))',2910,'pay'],['인센티브',160,'pay'],
-  ['마케팅',600,'etc'],['대출 상환',200,'etc'],['소모품·운영비 (세무·보험·전기 등)',200,'etc'],
+  ['마케팅',600,'etc'],['대출 상환',200,'etc'],['소모품·운영비 (세무·보험·전기 등)',400,'etc'],
   ['뷰노 골연령 판독',250,'etc'],['차트·소방·캡스 등 고정비',200,'etc']]}
 ];
 // 2027 시뮬레이션 기준값: 마지막 실적 달 말 활성 성장호르몬 환자 수, 그달 수액 하루 환자, 누적 투자금(억: 개원 5 + 확장 3)
@@ -291,7 +292,7 @@ details.how .note{max-width:70ch;margin-top:6px}
       <div class="legend"><span><i class="sw" style="background:var(--gh)"></i>실제 매출</span><span><i class="sw" style="background:var(--proj)"></i>시뮬레이션 매출</span><span><i class="ln"></i>추정 순이익</span></div>
       <div class="tbl"><table id="simTbl"></table></div>
       <details class="how"><summary>ⓘ 시뮬레이션 계산 방법</summary>
-        <div class="note"><ul style="margin:6px 0 0;padding-left:18px"><li style="margin-bottom:6px">신규 시작: 2026년 12월~2027년 2월은 예상 초진 220 · 290 · 300명에서 계산합니다 — (지난달 초진 + 이번 달 초진) ÷ 2 × 10.5%(최근 석 달 11.3%와 여름방학 9.8%의 중간). 이 석 달은 어느 시나리오에서나 같고, 위 조절 칸의 시작 인원은 3월부터 적용됩니다.</li><li style="margin-bottom:6px">통장 순잔액 = 들어오는 통장과 나가는 통장을 합친 금액. 2026년 11월 말 약 −7,900만원에서 출발해 매달 순이익을 더합니다. 그로트로핀은 약 1.5억원어치가 먼저 들어오고 나중에 한꺼번에 결제(후불)하므로, 그 약값(성장호르몬 매출 × 그로트로핀 비중 × 원가율)은 매달 통장에서 빠지지 않는 것으로 보고 순이익에 다시 더한 뒤, 결제 달에 1.5억을 한 번에 뺐습니다. 지금 물량은 2027년 3월 결제, 그 뒤로는 쓴 약값이 1.5억만큼 쌓이는 달마다 결제하는 것으로 계산했습니다. 2027년 5월 종합소득세 1,000만도 뺐습니다. 순이익은 세전 추정이고 원장님이 가져가는 돈(생활비·동업 분배)은 빼지 않았으니, 그만큼 실제 잔액은 낮습니다.</li><li style="margin-bottom:6px">성장호르몬: 활성 환자 = 전달 + 신규 시작 − 중단 − 치료 종료(18개월 전 시작 환자). 매출 = 활성 환자 × 1명당 월 매출(마지막 실적 달의 성장호르몬 매출 ÷ 활성 환자로 역산), 방학 달 +10%(여름방학에 본 상승의 절반).</li><li style="margin-bottom:6px">신규 시작은 방학 달에 늘고, 2027년부터 PA 효과를 더합니다. 단 신규 시작은 하루 초진 한계(12명, PA가 있는 2027년부터 17명) × 월 20일 × 전환율 10%(최근 실제 전환율)를 넘지 못하게 잘라서, 표에 '한계'로 표시합니다.</li><li style="margin-bottom:6px">사춘기 지연제는 월 40만원씩 증가.</li><li style="margin-bottom:6px">그 외(진찰·검사)는 초진 수를 따라갑니다: 월 2,880만 + 초진 1명당 15.7만(2026년 5~11월 실적으로 맞춘 식), 초진 = 신규 시작 ÷ 전환율.</li><li style="margin-bottom:6px">수액은 12월 광고 시작 후 7개월에 걸쳐 목표 하루 환자까지 늘며 객단가 10만원·월 21일.</li><li style="margin-bottom:6px">순이익(시뮬레이션) = 성장호르몬 매출 × 약제별 가중 이익률(지금 약 40%) + 사춘기 지연제 × 33% + 그 외(검사·수액) × 70%(원내 검사 기준, 원장님 예상) − 카드 수수료 1.5% − 월 고정비. 매출이 늘 때 실제로 남는 돈이 매출 종류마다 달라서, 실적에 쓰는 (매출 − 손익분기) × 50% 식 대신 이 방식으로 계산합니다(50% 식은 성장호르몬 비중이 커질수록 후하게 나옴).</li><li style="margin-bottom:6px">2027년 1월부터는 검체검사 제도 개편을 넣었습니다(2026년 10월 씨젠 명세 기준, 그 외 매출 규모에 비례): 급여 검사 수가 평균 28% 인하로 월 약 527만, 계속 위탁하는 MAST는 의원 몫이 검사료의 30%(기본 25% + 조건부 절반)로 줄어 월 약 626만 매출 감소 — 순이익으로는 월 약 920만 감소(시작 시점 기준).</li><li style="margin-bottom:6px">IgE는 MAST에 들어 있어 2026년 12월부터 따로 내지 않습니다(월 약 105만).</li><li style="margin-bottom:6px">처음 열면 기본 시나리오가 선택돼 있습니다.</li><li style="margin-bottom:6px">월 고정비 = 지금 고정비 표의 합계(인건비·임대료·그 외, 인센티브 제외)이고 위 조절 칸에서 바꿀 수 있습니다. 인센티브는 달마다 매출과 시작 인원으로 규칙대로 계산해 따로 뺍니다. 직원을 더 뽑거나 급여가 오르면 이 값을 올려야 합니다.</li><li style="margin-bottom:6px">원금 회수 = 투자금 8억(개원 5억 + 확장 3억)에 대해, 2025년 10월부터의 순이익(실적 + 시뮬레이션) 누적이 8억에 닿는 달.</li></ul></div>
+        <div class="note"><ul style="margin:6px 0 0;padding-left:18px"><li style="margin-bottom:6px">신규 시작: 2026년 12월~2027년 2월은 예상 초진 220 · 290 · 300명에서 계산합니다 — (지난달 초진 + 이번 달 초진) ÷ 2 × 10.5%(최근 석 달 11.3%와 여름방학 9.8%의 중간). 이 석 달은 어느 시나리오에서나 같고, 위 조절 칸의 시작 인원은 3월부터 적용됩니다.</li><li style="margin-bottom:6px">통장 순잔액 = 들어오는 통장과 나가는 통장을 합친 금액. 2026년 11월 말 약 −7,900만원에서 출발해 매달 순이익을 더합니다. 그로트로핀은 약 1.5억원어치가 먼저 들어오고 나중에 한꺼번에 결제(후불)하므로, 그 약값(성장호르몬 매출 × 그로트로핀 비중 × 원가율)은 매달 통장에서 빠지지 않는 것으로 보고 순이익에 다시 더한 뒤, 결제 달에 1.5억을 한 번에 뺐습니다. 지금 물량은 2027년 3월 결제, 그 뒤로는 쓴 약값이 1.5억만큼 쌓이는 달마다 결제하는 것으로 계산했습니다. 2027년 5월 종합소득세 1,000만도 뺐습니다. 순이익은 세전 추정이고 원장님이 가져가는 돈(생활비·동업 분배)은 빼지 않았으니, 그만큼 실제 잔액은 낮습니다.</li><li style="margin-bottom:6px">성장호르몬: 활성 환자 = 전달 + 신규 시작 − 중단 − 치료 종료(18개월 전 시작 환자). 매출 = 활성 환자 × 1명당 월 매출(마지막 실적 달의 성장호르몬 매출 ÷ 활성 환자로 역산), 방학 달 +10%(여름방학에 본 상승의 절반).</li><li style="margin-bottom:6px">신규 시작은 방학 달에 늘고, 2027년부터 PA 효과를 더합니다. 단 신규 시작은 하루 초진 한계(12명, PA가 있는 2027년부터 17명) × 월 20일 × 전환율 10%(최근 실제 전환율)를 넘지 못하게 잘라서, 표에 '한계'로 표시합니다.</li><li style="margin-bottom:6px">사춘기 지연제는 월 40만원씩 증가.</li><li style="margin-bottom:6px">그 외(진찰·검사)는 초진 수를 따라갑니다: 월 2,880만 + 초진 1명당 15.7만(2026년 5~11월 실적으로 맞춘 식), 초진 = 신규 시작 ÷ 전환율.</li><li style="margin-bottom:6px">수액은 12월 광고 시작 후 7개월에 걸쳐 목표 하루 환자까지 늘며 객단가 10만원·월 21일.</li><li style="margin-bottom:6px">순이익 = 성장호르몬 매출 × 약제별 가중 이익률(지금 약 40%) + 사춘기 지연제 × 33% + 그 외(진찰·검사·수액) × 80% − 카드 수수료 1.5% − 월 고정비. 실적 달과 같은 방식입니다.</li><li style="margin-bottom:6px">2027년 1월부터는 검체검사 제도 개편을 넣었습니다(2026년 10월 씨젠 명세 기준, 그 외 매출 규모에 비례): 급여 검사 수가 평균 28% 인하로 월 약 527만, 계속 위탁하는 MAST는 의원 몫이 검사료의 30%(기본 25% + 조건부 절반)로 줄어 월 약 626만 매출 감소. 수가가 내려도 원가는 그대로라 이 감소분은 거의 그대로 순이익 감소입니다.</li><li style="margin-bottom:6px">IgE는 MAST에 들어 있어 2026년 12월부터 따로 내지 않습니다(월 약 105만).</li><li style="margin-bottom:6px">처음 열면 기본 시나리오가 선택돼 있습니다.</li><li style="margin-bottom:6px">월 고정비 = 지금 고정비 표의 합계(인건비·임대료·그 외, 인센티브 제외)이고 위 조절 칸에서 바꿀 수 있습니다. 인센티브는 달마다 매출과 시작 인원으로 규칙대로 계산해 따로 뺍니다. 직원을 더 뽑거나 급여가 오르면 이 값을 올려야 합니다.</li><li style="margin-bottom:6px">원금 회수 = 투자금 8억(개원 5억 + 확장 3억)에 대해, 2025년 10월부터의 순이익(실적 + 시뮬레이션) 누적이 8억에 닿는 달.</li></ul></div>
       </details>
     </div>
   </details>
@@ -303,7 +304,7 @@ details.how .note{max-width:70ch;margin-top:6px}
 
   <section class="sec">
     <details class="how"><summary>ⓘ 계산 방법과 갱신 방법</summary>
-      <div class="note"><ul style="margin:6px 0 0;padding-left:18px"><li style="margin-bottom:6px">순이익 추정 = (매출 − 손익분기) × 50%, 월매출 4억 초과분은 48% (세전·원장님 기준).</li><li style="margin-bottom:6px">손익분기는 인원에 따라 2026년 4월까지 1억, 5월 1.07억, 6월 1.13억, 7월부터 1.2억으로 확정(확장 뒤에도 그대로). 9월 실제 순이익은 약 6,000만원입니다.</li><li style="margin-bottom:6px">2026년 11월은 씨젠 무료 달이라 검사비가 평소 약 890만원 대신 200만원만 나가, 식 결과에 690만원을 더했습니다(그 달 한 번). 월별 카드의 항목별 비용은 참고용이며, 순이익은 이 식으로 계산합니다.</li><li style="margin-bottom:6px">인센티브는 2026년 11월 매출분부터 규칙대로 계산합니다: 매출 1억당 10만원(억 미만 버림), 간호사는 여기에 성장호르몬 시작 1명당 2만원을 더하고 팀장은 간호사의 2배, 방사선사·임상병리사는 매출분만. 근무 6개월 뒤부터 받아서 11월은 팀장 + 간호사 1명, 12월부터 방사선사, 2027년 1월부터 간호사 3명이 받습니다.</li><li style="margin-bottom:6px">투자 회수 = 2025년 10월(개원 뒤 첫 달)부터의 추정 순이익 누적 ÷ 투자금 8억(개원 5억 + 확장 3억). 개원 준비 달인 2025년 9월은 넣지 않습니다. 위 갱신 블록 숫자에서 자동 계산됩니다.</li><li style="margin-bottom:6px">매달 초 오름차트의 진료비 산정내역(월별)과 처방별 통계(주사) 화면 캡처, 성장호르몬 리스트 엑셀을 Claude에게 보내면 이 페이지의 숫자와 그래프를 갱신합니다.</li><li style="margin-bottom:6px">초진 수는 처방별 통계(영상의학 · ba) 캡처에서 골연령 촬영 건수로, 진료일 수는 휴진 안내 기준(화~토 − 휴진)으로 넣습니다.</li></ul></div>
+      <div class="note"><ul style="margin:6px 0 0;padding-left:18px"><li style="margin-bottom:6px">순이익 추정(세전) = 매출 − 약값·재료·카드 수수료 − 고정비. 매출 종류마다 남는 비율이 다릅니다: 성장호르몬은 약제별 이익률(가중 약 40%), 사춘기 지연제 33%(루프원만 이익), 그 외(진찰·검사·수액) 80%, 카드 수수료는 전체 매출의 1.5%. 2026년 11월 실적부터 이 방식으로 계산하고, 10월까지는 그때 쓰던 (매출 − 손익분기) × 50% 식의 값을 그대로 둡니다(손익분기 2026년 4월까지 1억, 5월 1.07억, 6월 1.13억, 7~10월 1.2억).</li><li style="margin-bottom:6px">손익분기 매출은 지금 약 1.2억입니다(월 고정비 약 5,650만 ÷ 매출 1원당 남는 비율 약 47%). 고정비는 인건비 2,910만·임대료와 관리비 909만·마케팅 600만·소모품과 운영비 400만·뷰노 250만·대출 상환 200만·차트 등 200만에 인센티브를 더한 값입니다.</li><li style="margin-bottom:6px">2026년 11월은 씨젠 무료 달이라 검사비가 평소 약 890만원 대신 200만원만 나가, 순이익에 690만원을 더했습니다(그 달 한 번).</li><li style="margin-bottom:6px">인센티브는 2026년 11월 매출분부터 규칙대로 계산합니다: 매출 1억당 10만원(억 미만 버림), 간호사는 여기에 성장호르몬 시작 1명당 2만원을 더하고 팀장은 간호사의 2배, 방사선사·임상병리사는 매출분만. 근무 6개월 뒤부터 받아서 11월은 팀장 + 간호사 1명, 12월부터 방사선사, 2027년 1월부터 간호사 3명이 받습니다.</li><li style="margin-bottom:6px">투자 회수 = 2025년 10월(개원 뒤 첫 달)부터의 추정 순이익 누적 ÷ 투자금 8억(개원 5억 + 확장 3억). 개원 준비 달인 2025년 9월은 넣지 않습니다. 위 갱신 블록 숫자에서 자동 계산됩니다.</li><li style="margin-bottom:6px">매달 초 오름차트의 진료비 산정내역(월별)과 처방별 통계(주사) 화면 캡처, 성장호르몬 리스트 엑셀을 Claude에게 보내면 이 페이지의 숫자와 그래프를 갱신합니다.</li><li style="margin-bottom:6px">초진 수는 처방별 통계(영상의학 · ba) 캡처에서 골연령 촬영 건수로, 진료일 수는 휴진 안내 기준(화~토 − 휴진)으로 넣습니다.</li></ul></div>
     </details>
   </section>
 </div>
@@ -328,12 +329,12 @@ function model(i){const R=REV[i]*100,G=GH[i]*100,P=PUB[i]*100,O=R-G-P;
   const F=fp.items.map(x=>x[0]==='인센티브'&&inc?[`인센티브 (팀장 ${W0(inc.n*2)}`+(inc.nurse?` · 간호사 ${inc.nurse}명 × ${W0(inc.n)}`:'')+(inc.other?` · 매출분만 ${inc.other}명 × ${W0(inc.base)}`:'')+')',inc.total,'pay']:x);
   const vs=v.reduce((a,x)=>a+x[1],0),fs=F.reduce((a,x)=>a+x[1],0);
   const grp=g=>F.filter(x=>g==='etc'?(x[2]!=='rent'&&x[2]!=='pay'):x[2]===g);
-  // 순이익 추정(원장님 기준식): (매출 − 손익분기) × 50%, 월매출 4억 초과분은 48%. 항목별 비용(vs·fs)은 참고용으로만 표시
-  const B=fp.bep||12000; // 손익분기 매출(만원): 인원이 적던 2026.4까지 1억, 7월~ 1.2억
+  // 순이익 추정 = 매출 − 약값·재료·카드 수수료(매출 종류별 원가율) − 고정비(항목별) + 그 달 일회성. 2026-12-04부터 50% 식 대신 이 방식(원장님)
   const one=NETADJ[MK[i]]||null;
-  const net=(R<=40000?(R-B)*0.5:(40000-B)*0.5+(R-40000)*0.48)+(one?one[0]:0);
-  const adj=(R-net+(one?one[0]:0))-(vs+fs); // 항목별 비용과 순이익식의 차이 → 비용표에서 비용 합계 아래 한 줄로 따로 표시
-  return {R,G,P,O,v,vs,fs,adj,net,fp,grp,one}}
+  const item=MK[i]>=ITEM_FROM, B=fp.bep||12000; // ITEM_FROM 이전 달은 그때 쓰던 (매출 − 손익분기) × 50% 식 그대로 둠
+  const net=(item?R-vs-fs:(R<=40000?(R-B)*0.5:(40000-B)*0.5+(R-40000)*0.48))+(one?one[0]:0);
+  const adj=item?0:(R-net+(one?one[0]:0))-(vs+fs);
+  return {R,G,P,O,v,vs,fs,adj,net,fp,grp,one,item}}
 const W0=v=>Math.round(v).toLocaleString('ko-KR');
 const PREP=i=>MK[i]==='2025-09'; // 개원 준비 달(9.30 하루 진료) — 매출·순이익 숫자 대신 '개원 준비'로 표시
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -591,10 +592,10 @@ function showMonth(i){
    <tr><td>− 임대료 (관리비 포함)${gtag(rent)}</td><td>${W0(sm(rent))}</td></tr>
    <tr class="grp" data-g="o"><td>− 그 외 고정비${gtag(etc)} <span class="tg">▾</span></td><td>${W0(sm(etc))}</td></tr>
    ${sub('o',etc)}
-   <tr class="sum"><td>비용 합계 (항목별)</td><td>${W0(m.vs+m.fs)}</td></tr>
+   <tr class="sum"><td>비용 합계</td><td>${W0(m.vs+m.fs)}</td></tr>
    ${PREP(i)||Math.round(m.adj)===0?'':`<tr><td>순이익식과 항목 합계의 차이 <small style="color:var(--muted)">(식이 비용을 ${m.adj<0?'더 적게':'더 많이'} 봄)</small></td><td>${m.adj<0?'+'+W0(-m.adj):'−'+W0(m.adj)}</td></tr>`}
    ${m.one?`<tr><td>일회성 반영: ${m.one[1]}</td><td>${m.one[0]<0?'−':'+'}${W0(Math.abs(m.one[0]))}</td></tr>`:''}
-   <tr class="res"><td>추정 순이익 (식 기준${m.one?' + 일회성':''})</td><td>${PREP(i)?'개원 준비':(m.net<0?'−'+W0(-m.net):W0(m.net))}</td></tr></tbody></table></div>
+   <tr class="res"><td>추정 순이익${m.item?(m.one?' (일회성 포함)':''):' (예전 50% 식)'}</td><td>${PREP(i)?'개원 준비':(m.net<0?'−'+W0(-m.net):W0(m.net))}</td></tr></tbody></table></div>
   <div class="note" id="mnote">${note(i)}</div>
   ${todo(i)}`;
   document.getElementById('mcard').innerHTML=h;
@@ -637,13 +638,13 @@ function simRun(p){
     if(ym>=LABREF.from){ // 2027.1 검체검사 개편: 급여 검사 수가 인하 + MAST는 의원 몫(위탁관리료)만 받음
       const mastNew=LABREF.mast*(1-LABREF.cut)*LABREF.mastShare, gCut=LABREF.g*LABREF.cut;
       oth-=(gCut+(LABREF.mastNow-mastNew))*kO/100;
-      labAdj=-0.3*(gCut-mastNew)*kO; // 수가 인하분은 원가가 줄지 않아 전액 이익 감소, MAST 새 몫은 원가가 없어 전액 이익 — 아래 70% 식과의 차이를 맞춤
+      labAdj=-RATE.oth*(gCut-mastNew)*kO; // 수가 인하분은 원가가 줄지 않아 전액 이익 감소, MAST 새 몫은 원가가 없어 전액 이익 — 아래 70% 식과의 차이를 맞춤
     }
     const R=gh+pub+oth+iv,Rm=R*100;
     // 순이익 = 매출 종류별 이익률 − 카드 수수료 − 고정비(항목별). 성장호르몬은 약제별 가중 이익률(GHM), 사춘기 지연제는 1−RATE.pub,
     // 그 외(검사·수액)는 원내 검사 가동 뒤 70%(원장님 기준)·그 전은 1−RATE.oth. 인센티브는 그 달 매출·시작 인원으로 규칙대로 계산.
     const lab=!!SIMBASE.labFrom&&ym>=SIMBASE.labFrom, inc=incentAt(ym,Rm,Math.round(N)), fixed=p.fix+(inc?inc.total:0);
-    const net=gh*100*GHM+pub*100*(1-RATE.pub)+(oth+iv)*100*(lab?0.70:1-RATE.oth)+labAdj-Rm*RATE.card-fixed;
+    const net=gh*100*GHM+pub*100*(1-RATE.pub)+(oth+iv)*100*(1-RATE.oth)+labAdj-Rm*RATE.card-fixed;
     out.push({y,m,A,N,N0,capped,gh,pub,oth,iv,R,net,ba,plan,fixed});
   }
   return out;
@@ -752,7 +753,7 @@ function drawPayback(){
     <div class="gz-bar" role="img" aria-label="투자금 ${SIMBASE.invest}억 중 ${Math.round(cum/inv*100)}% 회수"><i style="width:${(pct*100).toFixed(1)}%"></i></div>
     <div class="kpis">
       <div class="kpi"><span class="k">남은 금액</span><span class="v">${eok(Math.max(0,rest))}<small>억</small></span><span class="d flat">${cnt?LATEST_LABEL+'까지 반영':ymk(pf)+' 실적부터 반영'}</span></div>
-      <div class="kpi"><span class="k">최근 ${c}개월 월평균 순이익</span><span class="v">${W0(avg)}<small>만</small></span><span class="d flat">세전 추정식 기준</span></div>
+      <div class="kpi"><span class="k">최근 ${c}개월 월평균 순이익</span><span class="v">${W0(avg)}<small>만</small></span><span class="d flat">세전 추정</span></div>
       <div class="kpi"><span class="k">지금 추세라면 회수</span><span class="v">${eta}</span><span class="d flat">${etaD}</span></div>
     </div>
     <div class="note">투자금 ${SIMBASE.invest}억에 대해 ${ymk(pf)} 실적부터의 순이익(초기 적자 포함)을 모두 회수로 쌓습니다. 회수 시점은 매출이 계속 느는 추세를 넣어, 아래 2027 시뮬레이션의 기본 시나리오 순이익을 이어 붙여 계산합니다(조건은 시뮬레이션에서 바꿔볼 수 있음).</div>

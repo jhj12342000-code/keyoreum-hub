@@ -63,7 +63,7 @@ const FIXP=[ // bep = 그 기간 손익분기 매출(만원). 순이익 = (매�
   ['직원 인건비 (6명 · 간호사 4·방사선사·행정실장 · 세후 300씩, 4대보험·퇴직금 포함 1인 약 420)',2520,'pay','추정'],['인센티브',160,'pay'],
   ['마케팅',600,'etc'],['대출 상환',200,'etc'],['소모품·운영비 (세무·보험·전기 등)',400,'etc','추정'],
   ['뷰노 골연령 판독',250,'etc'],['차트·소방·캡스 등 고정비',200,'etc']]},
- {from:'2026-11',bep:12000,items:[ // 옆호실 확장(임대료 +200) · 임상병리사 +280 — PA 도입·원내 검사 전환으로 만회되어 손익분기 1.2억 유지
+ {from:'2026-11',bep:13200,items:[ // 옆호실 확장(임대료 +200) · 임상병리사 +280 · 인센티브 규칙 변경 → 손익분기 1.32억(2026-12-04 다시 계산: 11월 항목별 비용과 순이익식이 맞는 값)
   ['임대료 (관리비 포함)',1200,'rent'],
   ['직원 인건비 (7명 · 간호사 4·방사선사·임상병리사·행정실장 · 세후 300씩(임상병리사 280), 4대보험·퇴직금 포함 1인 약 420(임상병리사 약 390))',2910,'pay','추정'],['인센티브',160,'pay'],
   ['마케팅',600,'etc'],['대출 상환',200,'etc'],['소모품·운영비 (세무·보험·전기 등)',400,'etc','추정'],
@@ -252,7 +252,7 @@ details.how .note{max-width:70ch;margin-top:6px}
   </section>
 
   <section class="sec">
-    <div class="sec-head"><h2>초진 수와 성장호르몬 전환율</h2><span class="note">초진 = 골연령 X-ray 촬영 건수(재진은 안 찍음) · 전환율 = 신규 시작 ÷ 초진</span></div>
+    <div class="sec-head"><h2>초진 수와 성장호르몬 전환율</h2><span class="note">초진 = 골연령 X-ray 촬영 건수(첫 방문 + 6개월 F/U) · 전환율 = 신규 시작 ÷ 초진 · 폰은 최근 6개월</span></div>
     <div class="panel"><svg class="chart zoom" id="baChart" role="img" aria-label="월별 초진 수와 성장호르몬 전환율"></svg>
       <div class="legend"><span><i class="sw" style="background:var(--other)"></i>초진(골연령 촬영)</span><span><i class="ln"></i>신규 시작(명) · 전환율(선)</span></div>
     </div>
@@ -282,7 +282,7 @@ details.how .note{max-width:70ch;margin-top:6px}
         <label>PA 도입 효과 (2027~, 시작 환자) <b id="o_pa"></b><input type="range" id="s_pa" min="0" max="40" step="5"></label>
         <label>성장호르몬 중단 (이사 등, 월) <b id="o_drop"></b><input type="range" id="s_drop" min="0" max="10" step="0.5"></label>
         <label>수액 하루 환자 (광고 7개월 뒤) <b id="o_iv"></b><input type="range" id="s_iv" min="0" max="20" step="1"></label>
-        <label>손익분기 매출 <b id="o_bep"></b><input type="range" id="s_bep" min="10000" max="16000" step="500"></label>
+        <label>손익분기 매출 <b id="o_bep"></b><input type="range" id="s_bep" min="10000" max="16000" step="100"></label>
       </div>
       <div class="note" id="simCap"></div>
       <div class="kpis" id="simKpi"></div>
@@ -290,7 +290,7 @@ details.how .note{max-width:70ch;margin-top:6px}
       <div class="legend"><span><i class="sw" style="background:var(--gh)"></i>실제 매출</span><span><i class="sw" style="background:var(--proj)"></i>시뮬레이션 매출</span><span><i class="ln"></i>추정 순이익</span></div>
       <div class="tbl"><table id="simTbl"></table></div>
       <details class="how"><summary>ⓘ 시뮬레이션 계산 방법</summary>
-        <div class="note"><ul style="margin:6px 0 0;padding-left:18px"><li style="margin-bottom:6px">신규 시작: 2026년 12월~2027년 2월은 예상 초진 220 · 290 · 300명에서 계산합니다 — (지난달 초진 + 이번 달 초진) ÷ 2 × 10.5%(최근 석 달 11.3%와 여름방학 9.8%의 중간). 이 석 달은 어느 시나리오에서나 같고, 위 조절 칸의 시작 인원은 3월부터 적용됩니다.</li><li style="margin-bottom:6px">통장 순잔액 = 들어오는 통장과 나가는 통장을 합친 금액. 2026년 11월 말 약 −7,900만원에서 출발해 매달 순이익을 더합니다. 그로트로핀은 약 1.5억원어치가 먼저 들어오고 나중에 한꺼번에 결제(후불)하므로, 그 약값(성장호르몬 매출 × 그로트로핀 비중 × 원가율)은 매달 통장에서 빠지지 않는 것으로 보고 순이익에 다시 더한 뒤, 결제 달에 1.5억을 한 번에 뺐습니다. 지금 물량은 2027년 3월 결제, 그 뒤로는 쓴 약값이 1.5억만큼 쌓이는 달마다 결제하는 것으로 계산했습니다. 2027년 5월 종합소득세 1,000만도 뺐습니다. 순이익은 세전 추정이고 원장님이 가져가는 돈(생활비·동업 분배)은 빼지 않았으니, 그만큼 실제 잔액은 낮습니다.</li><li style="margin-bottom:6px">성장호르몬: 활성 환자 = 전달 + 신규 시작 − 중단 − 치료 종료(18개월 전 시작 환자). 매출 = 활성 환자 × 1명당 월 매출(마지막 실적 달의 성장호르몬 매출 ÷ 활성 환자로 역산), 방학 달 +10%(여름방학에 본 상승의 절반).</li><li style="margin-bottom:6px">신규 시작은 방학 달에 늘고, 2027년부터 PA 효과를 더합니다. 단 신규 시작은 하루 초진 한계(12명, PA가 있는 2027년부터 17명) × 월 20일 × 전환율 10%(최근 실제 전환율)를 넘지 못하게 잘라서, 표에 '한계'로 표시합니다.</li><li style="margin-bottom:6px">사춘기 지연제는 월 40만원씩 증가.</li><li style="margin-bottom:6px">그 외(진찰·검사)는 초진 수를 따라갑니다: 월 2,880만 + 초진 1명당 15.7만(2026년 5~11월 실적으로 맞춘 식), 초진 = 신규 시작 ÷ 전환율.</li><li style="margin-bottom:6px">수액은 12월 광고 시작 후 7개월에 걸쳐 목표 하루 환자까지 늘며 객단가 10만원·월 21일.</li><li style="margin-bottom:6px">순이익 = 2026년 11월까지는 실적과 같은 식으로 (매출 − 손익분기) × 50%, 4억 초과분은 48%. 원내 검사를 가동하는 2026년 12월부터는 성장호르몬·사춘기 지연제 매출 × 50% + 그 외(검사·수액) 매출 × 70% − 고정비(손익분기 × 50%), 4억 초과분은 2% 차감.</li><li style="margin-bottom:6px">2027년 1월부터는 검체검사 제도 개편을 넣었습니다(2026년 10월 씨젠 명세 기준, 그 외 매출 규모에 비례): 급여 검사 수가 평균 28% 인하로 월 약 527만, 계속 위탁하는 MAST는 의원 몫이 검사료의 30%(기본 25% + 조건부 절반)로 줄어 월 약 626만 매출 감소 — 순이익으로는 월 약 920만 감소.</li><li style="margin-bottom:6px">IgE는 MAST에 들어 있어 2026년 12월부터 따로 내지 않습니다(월 약 105만).</li><li style="margin-bottom:6px">처음 열면 기본 시나리오가 선택돼 있습니다.</li><li style="margin-bottom:6px">확장 후 임대료 +200만·임상병리사 +280만은 PA·원내 검사 전환으로 만회되는 것으로 보고 손익분기 1.2억을 유지했습니다.</li><li style="margin-bottom:6px">원금 회수 = 투자금 8억(개원 5억 + 확장 3억)에 대해, 2025년 10월부터의 순이익(실적 + 시뮬레이션) 누적이 8억에 닿는 달.</li></ul></div>
+        <div class="note"><ul style="margin:6px 0 0;padding-left:18px"><li style="margin-bottom:6px">신규 시작: 2026년 12월~2027년 2월은 예상 초진 220 · 290 · 300명에서 계산합니다 — (지난달 초진 + 이번 달 초진) ÷ 2 × 10.5%(최근 석 달 11.3%와 여름방학 9.8%의 중간). 이 석 달은 어느 시나리오에서나 같고, 위 조절 칸의 시작 인원은 3월부터 적용됩니다.</li><li style="margin-bottom:6px">통장 순잔액 = 들어오는 통장과 나가는 통장을 합친 금액. 2026년 11월 말 약 −7,900만원에서 출발해 매달 순이익을 더합니다. 그로트로핀은 약 1.5억원어치가 먼저 들어오고 나중에 한꺼번에 결제(후불)하므로, 그 약값(성장호르몬 매출 × 그로트로핀 비중 × 원가율)은 매달 통장에서 빠지지 않는 것으로 보고 순이익에 다시 더한 뒤, 결제 달에 1.5억을 한 번에 뺐습니다. 지금 물량은 2027년 3월 결제, 그 뒤로는 쓴 약값이 1.5억만큼 쌓이는 달마다 결제하는 것으로 계산했습니다. 2027년 5월 종합소득세 1,000만도 뺐습니다. 순이익은 세전 추정이고 원장님이 가져가는 돈(생활비·동업 분배)은 빼지 않았으니, 그만큼 실제 잔액은 낮습니다.</li><li style="margin-bottom:6px">성장호르몬: 활성 환자 = 전달 + 신규 시작 − 중단 − 치료 종료(18개월 전 시작 환자). 매출 = 활성 환자 × 1명당 월 매출(마지막 실적 달의 성장호르몬 매출 ÷ 활성 환자로 역산), 방학 달 +10%(여름방학에 본 상승의 절반).</li><li style="margin-bottom:6px">신규 시작은 방학 달에 늘고, 2027년부터 PA 효과를 더합니다. 단 신규 시작은 하루 초진 한계(12명, PA가 있는 2027년부터 17명) × 월 20일 × 전환율 10%(최근 실제 전환율)를 넘지 못하게 잘라서, 표에 '한계'로 표시합니다.</li><li style="margin-bottom:6px">사춘기 지연제는 월 40만원씩 증가.</li><li style="margin-bottom:6px">그 외(진찰·검사)는 초진 수를 따라갑니다: 월 2,880만 + 초진 1명당 15.7만(2026년 5~11월 실적으로 맞춘 식), 초진 = 신규 시작 ÷ 전환율.</li><li style="margin-bottom:6px">수액은 12월 광고 시작 후 7개월에 걸쳐 목표 하루 환자까지 늘며 객단가 10만원·월 21일.</li><li style="margin-bottom:6px">순이익 = 2026년 11월까지는 실적과 같은 식으로 (매출 − 손익분기) × 50%, 4억 초과분은 48%. 원내 검사를 가동하는 2026년 12월부터는 성장호르몬·사춘기 지연제 매출 × 50% + 그 외(검사·수액) 매출 × 70% − 고정비(손익분기 × 50%), 4억 초과분은 2% 차감.</li><li style="margin-bottom:6px">2027년 1월부터는 검체검사 제도 개편을 넣었습니다(2026년 10월 씨젠 명세 기준, 그 외 매출 규모에 비례): 급여 검사 수가 평균 28% 인하로 월 약 527만, 계속 위탁하는 MAST는 의원 몫이 검사료의 30%(기본 25% + 조건부 절반)로 줄어 월 약 626만 매출 감소 — 순이익으로는 월 약 920만 감소.</li><li style="margin-bottom:6px">IgE는 MAST에 들어 있어 2026년 12월부터 따로 내지 않습니다(월 약 105만).</li><li style="margin-bottom:6px">처음 열면 기본 시나리오가 선택돼 있습니다.</li><li style="margin-bottom:6px">확장 후 임대료·인건비가 늘어 2026년 11월부터 손익분기를 1.32억으로 올렸습니다(11월 항목별 비용과 순이익식이 맞는 값).</li><li style="margin-bottom:6px">원금 회수 = 투자금 8억(개원 5억 + 확장 3억)에 대해, 2025년 10월부터의 순이익(실적 + 시뮬레이션) 누적이 8억에 닿는 달.</li></ul></div>
       </details>
     </div>
   </details>
@@ -302,9 +302,7 @@ details.how .note{max-width:70ch;margin-top:6px}
 
   <section class="sec">
     <details class="how"><summary>ⓘ 계산 방법과 갱신 방법</summary>
-      <div class="note">순이익 추정 = (매출 − 손익분기) × 50%, 월매출 4억 초과분은 48% (세전·원장님 기준). 손익분기는 인원에 따라 2026년 4월까지 1억, 5월 1.07억, 6월 1.13억, 7월부터 1.2억. 9월 실제 순이익은 약 6,000만원입니다. 2026년 11월은 씨젠 무료 달이라 검사비가 평소 약 890만원 대신 200만원만 나가, 식 결과에 690만원을 더했습니다(그 달 한 번). 월별 카드의 항목별 비용은 참고용이며, 순이익은 이 식으로 계산합니다. 인센티브는 2026년 11월 매출분부터 규칙대로 계산합니다: 매출 1억당 10만원(억 미만 버림), 간호사는 여기에 성장호르몬 시작 1명당 2만원을 더하고 팀장은 간호사의 2배, 방사선사·임상병리사는 매출분만. 근무 6개월 뒤부터 받아서 11월은 팀장 + 간호사 1명, 12월부터 방사선사, 2027년 1월부터 간호사 3명이 받습니다.</div>
-      <div class="note">투자 회수 = 2025년 10월(개원 뒤 첫 달)부터의 추정 순이익 누적 ÷ 투자금 8억(개원 5억 + 확장 3억). 개원 준비 달인 2025년 9월은 넣지 않습니다. 위 갱신 블록 숫자에서 자동 계산됩니다.</div>
-      <div class="note">매달 초 오름차트의 진료비 산정내역(월별)과 처방별 통계(주사) 화면 캡처, 성장호르몬 리스트 엑셀을 Claude에게 보내면 이 페이지의 숫자와 그래프를 갱신합니다. 초진 수는 처방별 통계(영상의학 · ba) 캡처에서 골연령 촬영 건수로, 진료일 수는 휴진 안내 기준(화~토 − 휴진)으로 넣습니다.</div>
+      <div class="note"><ul style="margin:6px 0 0;padding-left:18px"><li style="margin-bottom:6px">순이익 추정 = (매출 − 손익분기) × 50%, 월매출 4억 초과분은 48% (세전·원장님 기준).</li><li style="margin-bottom:6px">손익분기는 인원에 따라 2026년 4월까지 1억, 5월 1.07억, 6월 1.13억, 7월부터 1.2억, 확장 뒤인 11월부터 1.32억. 9월 실제 순이익은 약 6,000만원입니다.</li><li style="margin-bottom:6px">2026년 11월은 씨젠 무료 달이라 검사비가 평소 약 890만원 대신 200만원만 나가, 식 결과에 690만원을 더했습니다(그 달 한 번). 월별 카드의 항목별 비용은 참고용이며, 순이익은 이 식으로 계산합니다.</li><li style="margin-bottom:6px">인센티브는 2026년 11월 매출분부터 규칙대로 계산합니다: 매출 1억당 10만원(억 미만 버림), 간호사는 여기에 성장호르몬 시작 1명당 2만원을 더하고 팀장은 간호사의 2배, 방사선사·임상병리사는 매출분만. 근무 6개월 뒤부터 받아서 11월은 팀장 + 간호사 1명, 12월부터 방사선사, 2027년 1월부터 간호사 3명이 받습니다.</li><li style="margin-bottom:6px">투자 회수 = 2025년 10월(개원 뒤 첫 달)부터의 추정 순이익 누적 ÷ 투자금 8억(개원 5억 + 확장 3억). 개원 준비 달인 2025년 9월은 넣지 않습니다. 위 갱신 블록 숫자에서 자동 계산됩니다.</li><li style="margin-bottom:6px">매달 초 오름차트의 진료비 산정내역(월별)과 처방별 통계(주사) 화면 캡처, 성장호르몬 리스트 엑셀을 Claude에게 보내면 이 페이지의 숫자와 그래프를 갱신합니다.</li><li style="margin-bottom:6px">초진 수는 처방별 통계(영상의학 · ba) 캡처에서 골연령 촬영 건수로, 진료일 수는 휴진 안내 기준(화~토 − 휴진)으로 넣습니다.</li></ul></div>
     </details>
   </section>
 </div>
@@ -399,7 +397,7 @@ function drawStarts(){
 }
 function drawBA(){
   const s=document.getElementById('baChart');if(!s)return;s.innerHTML='';const W=900,Hh=354,L=48,T=130,H=180,LT=48,LH=50;s.setAttribute('viewBox',`0 0 ${W} ${Hh}`); // 위 띠(LT~LT+LH) = 전환율 선, 아래 = 초진 막대 — 서로 겹치지 않게 나눔
-  const idx=visIdx(M.length),n=idx.length,val=i=>isNum(BA[i])?BA[i]:null;
+  const idx=visIdx(M.length,6),n=idx.length,val=i=>isNum(BA[i])?BA[i]:null;
   const nums=idx.map(val).filter(v=>v!=null);
   const max=Math.max(50,ceilTo(Math.max(0,...nums)*1.15,50));axisY(s,W,L,T,H,max,max>300?100:50);
   const bw=(W-L-16)/n,lf=labelFs(n),vf=n>12?13:15;
@@ -413,14 +411,14 @@ function drawBA(){
     s.appendChild(el('text',{x:cx,y:y-5,'text-anchor':'middle','font-size':vf,'font-weight':700,fill:css('--fg')},v));
     const st=stAt(i);if(st!=null&&v>0)pts.push([cx,st/v,st]);});
   // 전환율 선: 위쪽 띠에 따로 그림(0~30%를 띠 높이에 맞춤). 모든 점에 % 표시
-  if(pts.length>1){const Y=r=>LT+LH-Math.min(r,0.3)/0.3*LH,pf=n>12?12:13;
+  if(pts.length>1){const Y=r=>LT+LH-Math.min(r,0.3)/0.3*LH,pf=n>12?12:(n<=8?16:13);
     s.appendChild(el('text',{x:L-8,y:LT+LH/2+4,'text-anchor':'end','font-size':12,fill:css('--muted')},'전환율'));
     s.appendChild(el('text',{x:L-8,y:LT+LH/2-12,'text-anchor':'end','font-size':12,fill:css('--muted')},'시작'));
     s.appendChild(el('line',{x1:L,x2:W-8,y1:LT+LH+16,y2:LT+LH+16,stroke:css('--line')||'#ddd','stroke-width':1,'stroke-dasharray':'3 4'}));
     s.appendChild(el('path',{d:pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+Y(p[1]).toFixed(1)).join(' '),fill:'none',stroke:css('--gh'),'stroke-width':2.5,'stroke-linejoin':'round'}));
     pts.forEach((p,i)=>{const last=i===pts.length-1;s.appendChild(el('circle',{cx:p[0],cy:Y(p[1]),r:last?4.5:3.5,fill:css('--gh')}));
       s.appendChild(el('text',{x:p[0],y:Y(p[1])-9,'text-anchor':'middle','font-size':pf,'font-weight':600,fill:css('--gh')},Math.round(p[1]*100)+'%'));
-      s.appendChild(el('text',{x:p[0],y:Y(p[1])-25,'text-anchor':'middle','font-size':last?pf+3:pf+1,'font-weight':700,fill:css('--fg')},p[2]+'명'))});}
+      s.appendChild(el('text',{x:p[0],y:Y(p[1])-(n<=8?29:25),'text-anchor':'middle','font-size':last?pf+3:pf+1,'font-weight':700,fill:css('--fg')},p[2]+'명'))});}
 }
 function drawProj(){
   const s=document.getElementById('projChart');if(!s)return;s.innerHTML='';const W=900,Hh=278,L=44,T=26,H=206;s.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
@@ -495,7 +493,7 @@ function analysis(){
     let t=`${M[L]} 초진 ${cur!=null?W0(cur):'-'}건`+(cur!=null&&prev?` (전월 ${sgn(Math.round((cur-prev)/prev*100))}%)`:'')+`. `;
     if(cur&&stAt(L)!=null)t+=`같은 달 전환율 ${Math.round(stAt(L)/cur*100)}%`;
     if(prev&&stAt(L)!=null)t+=`, 전월 초진 대비(한 달 지연) ${Math.round(stAt(L)/prev*100)}%`;
-    t+=`. 최근 3개월 전환율 ${lb?Math.round(ls/lb*100):'-'}%, ${ml(B)} 이후 누적 ${sb?Math.round(ss/sb*100):'-'}%. 초진은 방학 달에 몰리고 시작은 한 달 뒤에 오므로 지연 전환율이 실제에 가깝습니다. 초진 수는 6개월 F/U 골연령 촬영을 일부 포함합니다.`;
+    t+=`. 최근 3개월 전환율 ${lb?Math.round(ls/lb*100):'-'}%, ${ml(B)} 이후 누적 ${sb?Math.round(ss/sb*100):'-'}%. 초진은 방학 달에 몰리고 시작은 한 달 뒤에 오므로 지연 전환율이 실제에 가깝습니다. 초진 수에는 6개월 F/U 골연령 촬영도 들어 있습니다(이분들도 성장호르몬을 시작할 수 있는 대상이라 함께 셉니다).`;
     out.push(`<h3>초진과 전환율</h3><p>${t}</p>`)}
   // 4. 사춘기 지연제
   let pub=`${ml(B)} ${money(PUB[B])} → ${ml(L)} ${money(PUB[L])}(${fmt(PUB[B]?PUB[L]/PUB[B]:0,1)}배), 비중 ${pct(PUB[B],REV[B])}% → ${pct(PUB[L],REV[L])}%. `;
@@ -576,9 +574,9 @@ function showMonth(i){
   let h=`<div class="mk">
    <div><span class="k">${ymLabel(MK[i])||M[i]} 매출</span>${PREP(i)?'<span class="v na">개원 준비</span><span class="d flat">9월 30일 하루 진료</span>':`<span class="v">${W0(REV[i]*100)}<small>만원</small></span><span class="d ${ch>=0?'up':'dn'}">${ch==null?(i&&PREP(i-1)?'개원 첫 달':'첫 달'):'전월 대비 '+(ch>=0?'+':'')+fmt(ch)+'%'}</span>`}</div>
    <div><span class="k">추정 순이익 (세전)</span>${PREP(i)?'<span class="v na">개원 준비</span><span class="d flat">비교에서 제외</span>':`<span class="v">${m.net<0?'적자':W0(m.net)}<small>${m.net<0?W0(-m.net)+'만원':'만원'}</small></span><span class="d flat">매출의 ${m.net<0?'−':''}${Math.round(Math.abs(m.net)/m.R*100)}%</span>`}</div>
-   <div><span class="k">내원</span>${vis==null?'<span class="v na">미입력</span><span class="d flat">내원 수를 아직 안 넣음</span>':`<span class="v">${vis}<small>명</small></span><span class="d flat">하루 약 ${Math.round(vis/days)}명 (진료 ${days}일${dayKnown?'':' 추정'})</span>`}</div>
+   <div><span class="k">내원</span>${vis==null?'<span class="v na">미입력</span><span class="d flat">내원 수를 아직 안 넣음</span>':`<span class="v">${vis}<small>명</small></span><span class="d flat">${PREP(i)?'9월 30일 하루 진료':`하루 약 ${Math.round(vis/days)}명 (진료 ${days}일${dayKnown?'':' 추정'})`}</span>`}</div>
    <div><span class="k">성장호르몬 신규 시작</span>${st==null?'<span class="v na">미입력</span>':`<span class="v">${st}<small>명</small></span>`}<span class="d flat">성장호르몬 매출 ${W0(GH[i]*100)}만</span></div>
-   <div><span class="k">초진 (골연령 촬영)</span>${ba==null?'<span class="v na">미입력</span>':`<span class="v">${ba}<small>건</small></span><span class="d flat">${st!=null&&ba>0?'성장호르몬 전환율 '+Math.round(st/ba*100)+'%':'전환율 계산 불가'}${pba&&st!=null?' · 전월 초진 대비 '+Math.round(st/pba*100)+'%':''}</span>`}</div>
+   <div><span class="k">초진 (골연령 촬영)</span>${ba==null?'<span class="v na">미입력</span>':`<span class="v">${ba}<small>건</small></span><span class="d flat">${PREP(i)?'':st!=null&&ba>0?'성장호르몬 전환율 '+Math.round(st/ba*100)+'%':'전환율 계산 불가'}${pba&&st!=null?' · 전월 초진 대비 '+Math.round(st/pba*100)+'%':''}</span>`}</div>
    <div><span class="k">객단가 (환자 1명당)</span>${vis?`<span class="v">${W0(REV[i]*100/vis)}<small>만원</small></span><span class="d flat">하루 매출 ${W0(REV[i]*100/days)}만${dayKnown?'':' (진료일 추정)'}</span>`:'<span class="v na">미입력</span>'}</div>
   </div>
   <div><div class="mix"><i style="width:${m.G/m.R*100}%;background:var(--gh)"></i><i style="width:${m.P/m.R*100}%;background:var(--puberty)"></i><i style="width:${m.O/m.R*100}%;background:var(--other)"></i></div>
@@ -608,7 +606,7 @@ document.getElementById('upd').innerHTML='최근 반영<br>'+LATEST_LABEL;
   document.addEventListener('click',e=>{const a=e.target.closest('a[data-m]');if(a){e.preventDefault();showMonth(+a.dataset.m);document.getElementById('monthly').scrollIntoView({behavior:'smooth'})}});
 })();
 // ===== 2027 시뮬레이션 =====
-const SIMP={low:{start:22,season:20,pa:5,drop:5,iv:5,bep:12000},base:{start:25,season:25,pa:10,drop:4,iv:8,bep:12000},high:{start:28,season:30,pa:15,drop:3,iv:10,bep:12000}};
+const SIMP={low:{start:22,season:20,pa:5,drop:5,iv:5,bep:13200},base:{start:25,season:25,pa:10,drop:4,iv:8,bep:13200},high:{start:28,season:30,pa:15,drop:3,iv:10,bep:13200}};
 let simP={...SIMP.base};
 function simRun(p){
   const L=LAST,k0=MK[L],y0=+k0.slice(0,4),m0=+k0.slice(5,7),VAC=[12,1,2,7,8];

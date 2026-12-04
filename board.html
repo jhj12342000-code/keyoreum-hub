@@ -431,7 +431,7 @@ function drawStarts(){
     s.appendChild(el('text',{x:x0-6,y:y+4,'text-anchor':'end','font-size':13,'font-weight':600,fill:css('--warn')},'평균 '+fmt(avg)));}
 }
 function drawBA(){
-  const s=document.getElementById('baChart');if(!s)return;s.innerHTML='';const W=900,Hh=256,L=48,T=22,H=190;s.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
+  const s=document.getElementById('baChart');if(!s)return;s.innerHTML='';const W=900,Hh=336,L=48,T=112,H=180,LT=30,LH=50;s.setAttribute('viewBox',`0 0 ${W} ${Hh}`); // 위 띠(LT~LT+LH) = 전환율 선, 아래 = 초진 막대 — 서로 겹치지 않게 나눔
   const idx=visIdx(M.length),n=idx.length,val=i=>isNum(BA[i])?BA[i]:null;
   const nums=idx.map(val).filter(v=>v!=null);
   const max=Math.max(50,ceilTo(Math.max(0,...nums)*1.15,50));axisY(s,W,L,T,H,max,max>300?100:50);
@@ -445,11 +445,13 @@ function drawBA(){
     s.appendChild(el('rect',{x,y,width:w,height:h,rx:2,fill:i===lastI?css('--puberty'):css('--other')}));
     s.appendChild(el('text',{x:cx,y:y-5,'text-anchor':'middle','font-size':vf,'font-weight':700,fill:css('--fg')},v));
     const st=stAt(i);if(st!=null&&v>0)pts.push([cx,st/v]);});
-  // 전환율 선: 0~30% 를 차트 높이에 맞춤
-  if(pts.length>1){const Y=r=>T+H-Math.min(r,0.3)/0.3*H*0.9-H*0.05;
-    s.appendChild(el('path',{d:pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+Y(p[1]).toFixed(1)).join(' '),fill:'none',stroke:css('--gh'),'stroke-width':2.5}));
-    pts.forEach((p,i)=>{s.appendChild(el('circle',{cx:p[0],cy:Y(p[1]),r:3.5,fill:css('--gh')}));
-      if(i===pts.length-1||i===0||(n<=8))s.appendChild(el('text',{x:p[0],y:Y(p[1])-9,'text-anchor':'middle','font-size':13,'font-weight':700,fill:css('--gh')},Math.round(p[1]*100)+'%'))});}
+  // 전환율 선: 위쪽 띠에 따로 그림(0~30%를 띠 높이에 맞춤). 모든 점에 % 표시
+  if(pts.length>1){const Y=r=>LT+LH-Math.min(r,0.3)/0.3*LH,pf=n>12?12:13;
+    s.appendChild(el('text',{x:L-8,y:LT+LH/2+4,'text-anchor':'end','font-size':12,fill:css('--muted')},'전환율'));
+    s.appendChild(el('line',{x1:L,x2:W-8,y1:LT+LH+16,y2:LT+LH+16,stroke:css('--line')||'#ddd','stroke-width':1,'stroke-dasharray':'3 4'}));
+    s.appendChild(el('path',{d:pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+Y(p[1]).toFixed(1)).join(' '),fill:'none',stroke:css('--gh'),'stroke-width':2.5,'stroke-linejoin':'round'}));
+    pts.forEach((p,i)=>{const last=i===pts.length-1;s.appendChild(el('circle',{cx:p[0],cy:Y(p[1]),r:last?4.5:3.5,fill:css('--gh')}));
+      s.appendChild(el('text',{x:p[0],y:Y(p[1])-9,'text-anchor':'middle','font-size':last?pf+2:pf,'font-weight':last?700:600,fill:css('--gh')},Math.round(p[1]*100)+'%'))});}
 }
 function drawProj(){
   const s=document.getElementById('projChart');s.innerHTML='';const W=900,Hh=278,L=44,T=26,H=206;s.setAttribute('viewBox',`0 0 ${W} ${Hh}`);

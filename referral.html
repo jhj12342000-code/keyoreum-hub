@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>의뢰서·소견서 폼</title>
+<style>
+/* Layout: one narrow column — inputs on top, ready-to-copy 3-paragraph letter below */
+:root{
+  --bg:#f5faf8; --card:#ffffff; --fg:#1d2b2a; --muted:#5d716e; --line:#d5e8e3;
+  --accent:#2f9c88; --on-accent:#ffffff;
+  --sans:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1716; --card:#172321; --fg:#e4efec; --muted:#93aaa6; --line:#2a3b38;
+  --accent:#6fd0bb; --on-accent:#0f1716; color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 var(--sans);padding:20px 16px 40px}
+.wrap{max-width:720px;margin:0 auto;display:grid;gap:20px}
+.hub{justify-self:start;display:inline-flex;align-items:center;min-height:40px;padding:0 14px 0 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--accent);font-weight:700;font-size:.88rem;text-decoration:none}
+h1{font-size:1.35rem;margin:0}
+.sub{color:var(--muted);margin:4px 0 0;font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:16px}
+.row{display:grid;gap:8px}
+.lab{font-size:.78rem;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.lab small{font-weight:400;letter-spacing:0}
+.seg,.line{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.line{gap:8px}
+.seg button{font:inherit;font-size:.9rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,textarea{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-variant-numeric:tabular-nums}
+input.num{width:5.5em}
+input.mid{width:9em}
+input.wide,textarea{width:100%;min-width:0}
+textarea{resize:vertical;line-height:1.5}
+.unit{color:var(--muted);font-size:.9rem}
+#text{font-size:1.02rem;line-height:1.8;white-space:pre-wrap;margin:0;user-select:all;overflow-wrap:anywhere}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.copy{font:inherit;font-weight:700;padding:10px 18px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);cursor:pointer}
+.ghost{font:inherit;padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.msg{font-size:.85rem;color:var(--accent);min-height:1.2em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="hub" href="./#docs">‹ 자동화 허브</a>
+  <div>
+    <h1>의뢰서·소견서 폼</h1>
+    <p class="sub">칸을 채우면 아래에 3단락 본문이 완성돼. 비운 칸은 문장에서 빠져. 복사해서 오름차트 소견란에 붙여넣으면 돼. 적은 내용은 이 화면에만 있고 저장되지 않아.</p>
+  </div>
+
+  <section class="card">
+    <div class="row"><span class="lab">성별</span>
+      <div class="seg" id="sex">
+        <button type="button" data-v="남아" aria-pressed="true">남아</button>
+        <button type="button" data-v="여아" aria-pressed="false">여아</button>
+      </div></div>
+
+    <div class="row"><span class="lab">역연령</span>
+      <div class="line">
+        <input id="ay" class="num" inputmode="numeric" autocomplete="off" aria-label="역연령 세"><span class="unit">세</span>
+        <input id="am" class="num" inputmode="numeric" autocomplete="off" aria-label="역연령 개월"><span class="unit">개월</span>
+      </div></div>
+
+    <div class="row"><span class="lab">내원 당시 계측 <small>(있는 것만)</small></span>
+      <div class="line">
+        <span class="unit">골연령</span><input id="ba" class="mid" autocomplete="off" placeholder="14세" aria-label="골연령">
+        <span class="unit">신장</span><input id="ht" class="num" inputmode="decimal" autocomplete="off" aria-label="신장"><span class="unit">cm</span>
+        <span class="unit">체중</span><input id="wt" class="num" inputmode="decimal" autocomplete="off" aria-label="체중"><span class="unit">kg</span>
+      </div></div>
+
+    <div class="row"><label class="lab" for="pah">예상 성인키</label>
+      <input id="pah" class="mid" autocomplete="off" placeholder="170cm 미만"></div>
+
+    <div class="row"><span class="lab">현재 상황</span>
+      <div class="seg" id="plan"></div>
+      <input id="planx" class="wide" autocomplete="off" placeholder="예: 성조숙증으로 GnRH agonist 치료 중인 환아입니다." hidden></div>
+
+    <div class="row"><label class="lab" for="labs">혈액검사 <small>(검사결과 txt 그대로 붙여넣기 — IGF-1·LH·HbA1c·TFT와 ↑↓ 표시된 항목만 본문에 들어감, Vit D 제외)</small></label>
+      <textarea id="labs" rows="6" spellcheck="false" placeholder="AST/ALT              23/15&#10;IGF-1                  341.0&#10;HbA1c                 5.7% (↑)&#10;TFT normal"></textarea></div>
+
+    <div class="row"><label class="lab" for="extra">경과·치료 못 한 사유 <small>(쓴 문장 그대로 들어감)</small></label>
+      <textarea id="extra" rows="2" placeholder="HbA1c 5.7%로 상승되어 있어 성장호르몬 치료는 시작하지 못하였고 추후 HbA1c 추적검사 예정이었습니다."></textarea></div>
+
+    <div class="row"><span class="lab">맺음 문장</span>
+      <div class="seg" id="close"></div></div>
+  </section>
+
+  <section class="card">
+    <span class="lab">본문</span>
+    <p id="text"></p>
+    <div class="btns">
+      <button class="copy" id="copy" type="button">본문 복사</button>
+      <button class="ghost" id="reset" type="button">다음 환자 (지우기)</button>
+      <span class="msg" id="msg" role="status"></span>
+    </div>
+  </section>
+</div>
+
+<script>
+const PLANS=[
+ {n:"GH 고려 중",t:"성장호르몬 치료를 고려 중인 환아입니다."},
+ {n:"GH 치료 중",t:"성장호르몬 치료 중인 환아입니다."},
+ {n:"GH+GnRHa 치료 중",t:"성장호르몬 및 GnRH agonist 병용 치료 중인 환아입니다."},
+ {n:"성조숙증 치료 중",t:"성조숙증으로 치료 중인 환아입니다."},
+ {n:"직접 입력",t:null}];
+const CLOSES=[
+ {n:"정밀 평가 (기본)",t:"상급의료기관에서의 정밀 평가 및 향후 치료 방침 결정을 위하여 의뢰드리오니 고진선처 부탁드립니다."},
+ {n:"연고지",t:"연고지 관계로 귀원에서의 지속적인 치료 및 추적관찰을 위하여 의뢰드리오니 고진선처 부탁드립니다."},
+ {n:"소견서 (의뢰 아님)",t:"상기와 같은 소견으로 본 소견서를 작성합니다."}];
+const SIGN="";
+
+/* "로/으로" 고르기: 받침 없음·ㄹ받침은 "로" */
+function ro(s){
+  s=s.trim();const low=s.toLowerCase();
+  if(low.endsWith("cm"))return "로";
+  if(low.endsWith("kg"))return "으로";
+  const c=s.charCodeAt(s.length-1);
+  if(c>=0xAC00&&c<=0xD7A3){const j=(c-0xAC00)%28;return (j===0||j===8)?"로":"으로"}
+  const d=s[s.length-1];
+  if(/[0-9]/.test(d))return "036".includes(d)?"으로":"로";
+  return "로";
+}
+function dot(s){s=s.trim();return s&&!/[.!?]$/.test(s)?s+".":s}
+/* 본문에는 이 네 항목(이 순서) + ↑↓ 표시가 붙은 항목만 넣음. 수치만 적고 상승·저하 판단은 안 적음. Vit D는 항상 뺌 */
+const KEEP=[/^IGF-?1\b/i,/^LH\b/i,/^HbA1c\b/i,/^(TFT|갑상선기능)/i];
+function labList(raw){
+  return raw.split(/\r?\n/).map(l=>{const up=/\(\s*[↑▲Hh]\s*\)|[↑▲]/.test(l),dn=/\(\s*[↓▼Ll]\s*\)|[↓▼]/.test(l);return {f:up||dn,l:l.replace(/\(\s*[↑↓▲▼HLhl]\s*\)/g,"").replace(/[↑↓▲▼]/g,"").replace(/\s+/g," ").trim()}})
+    .filter(o=>o.l&&!/^<.*>$/.test(o.l)&&!/^[-=─]+$/.test(o.l)&&!/^vit(amin)?\.?\s*d\b/i.test(o.l))
+    .map((o,i)=>{const k=KEEP.findIndex(r=>r.test(o.l));return {o,k:k>=0?k:(o.f?KEEP.length+i:-1)}}).filter(x=>x.k>=0).sort((a,b)=>a.k-b.k)
+    .map(x=>x.o.l.replace(/^TFT\s*(normal|정상)$/i,"갑상선기능검사 정상").replace(/^hs-?crp\b/i,"hs-CRP"));
+}
+function build(v){
+  const age=[v.ay&&v.ay+"세",v.am&&v.am!=="0"&&v.am+"개월"].filter(Boolean).join(" ");
+  let p1="상기 환아는 "+(age?"역연령 "+age+" ":"")+v.sex+"로, ";
+  const m=[v.ba&&"골연령 "+v.ba,v.ht&&"신장 "+v.ht+"cm",v.wt&&"체중 "+v.wt+"kg"].filter(Boolean);
+  if(m.length){const j=m.join(", ");p1+="내원 당시 "+j+ro(j)+" 확인되었으며 "}
+  if(v.pah)p1+="예상 성인키가 "+v.pah+ro(v.pah)+" 예측되어 ";
+  p1+=dot(v.plan)||"진료 중인 환아입니다.";
+  const labs=labList(v.labs),s2=[];
+  if(labs.length)s2.push("혈액검사상 "+labs.join(", ")+" 소견을 보였습니다.");
+  if(v.extra.trim())s2.push(dot(v.extra.replace(/\s+/g," ")));
+  return [p1,s2.join(" "),v.close,SIGN].filter(Boolean).join("\n\n");
+}
+
+const $=id=>document.getElementById(id);
+const st={sex:"남아",plan:PLANS[0].n,close:CLOSES[0].n};
+const fields=["ay","am","ba","ht","wt","pah","planx","labs","extra"];
+const seg=(id,list,cur)=>{$(id).innerHTML=list.map(x=>`<button type="button" data-v="${x.n}" aria-pressed="${x.n===cur}">${x.n}</button>`).join("")};
+seg("plan",PLANS,st.plan);seg("close",CLOSES,st.close);
+const press=(g,v)=>$(g).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
+function render(){
+  const P=PLANS.find(x=>x.n===st.plan);
+  $("planx").hidden=P.t!==null;
+  $("text").textContent=build({sex:st.sex,ay:$("ay").value.trim(),am:$("am").value.trim(),ba:$("ba").value.trim(),
+    ht:$("ht").value.trim(),wt:$("wt").value.trim(),pah:$("pah").value.trim(),
+    plan:P.t===null?$("planx").value:P.t,labs:$("labs").value,extra:$("extra").value,
+    close:CLOSES.find(x=>x.n===st.close).t});
+}
+["sex","plan","close"].forEach(g=>$(g).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st[g]=b.dataset.v;press(g,b.dataset.v);render()}));
+fields.forEach(f=>$(f).addEventListener("input",render));
+const say=t=>{$("msg").textContent=t;setTimeout(()=>$("msg").textContent="",2500)};
+$("copy").addEventListener("click",()=>{
+  const el=$("text");
+  navigator.clipboard.writeText(el.textContent).then(()=>say("복사됨"),()=>{
+    const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);say("선택됨 — Ctrl+C로 복사해줘")});
+});
+/* 환자 값은 저장하지 않음 — 지우기는 입력만 비우고 선택(성별·상황·맺음)은 기본값으로 */
+$("reset").addEventListener("click",()=>{
+  fields.forEach(f=>$(f).value="");
+  Object.assign(st,{sex:"남아",plan:PLANS[0].n,close:CLOSES[0].n});
+  press("sex",st.sex);press("plan",st.plan);press("close",st.close);render();say("지웠어");$("ay").focus();
+});
+render();
+</script>
+</body>
+</html>

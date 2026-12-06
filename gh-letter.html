@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>성장호르몬 영문 진단서</title>
+<style>
+/* Layout: one narrow column — options on top, ready-to-copy English paragraph below */
+:root{
+  --bg:#f5faf8; --card:#ffffff; --fg:#1d2b2a; --muted:#5d716e; --line:#d5e8e3;
+  --accent:#2f9c88; --on-accent:#ffffff;
+  --sans:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1716; --card:#172321; --fg:#e4efec; --muted:#93aaa6; --line:#2a3b38;
+  --accent:#6fd0bb; --on-accent:#0f1716; color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 var(--sans);padding:20px 16px 40px}
+.wrap{max-width:720px;margin:0 auto;display:grid;gap:20px}
+.hub{justify-self:start;display:inline-flex;align-items:center;min-height:40px;padding:0 14px 0 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--accent);font-weight:700;font-size:.88rem;text-decoration:none}
+h1{font-size:1.35rem;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:4px 0 0;font-size:.9rem}
+.opts{display:grid;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.row{display:grid;gap:8px}
+.lab{font-size:.78rem;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:.9rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.seg button:focus-visible,input:focus-visible,.copy:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dose{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input{font:inherit;width:6.5em;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-variant-numeric:tabular-nums}
+#other{width:12em}
+input.wide{width:auto;flex:1 1 16em;min-width:0}
+#pname,#ppass{text-transform:uppercase}
+.dose .copy{padding:8px 14px}
+.out{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px}
+#text,#kind{font-family:var(--serif);font-size:1.05rem;line-height:1.65;white-space:pre-wrap;margin:0;user-select:all;overflow-wrap:anywhere}
+.copy{justify-self:start;font:inherit;font-weight:700;padding:10px 18px;border-radius:8px;border:0;background:var(--accent);color:var(--on-accent);cursor:pointer}
+.msg{font-size:.85rem;color:var(--accent);min-height:1.2em}
+.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px}
+.note dl{margin:0;display:grid;gap:12px}
+.note dt{font-size:.85rem;font-weight:700;color:var(--muted)}
+.note dd{margin:2px 0 0;font-family:var(--serif);font-size:1.02rem;user-select:all;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="hub" href="./#docs">‹ 자동화 허브</a>
+  <div>
+    <h1>성장호르몬 영문 진단서</h1>
+    <p class="sub">성별·약품·용량만 고르면 성장호르몬종류와 내용이 완성돼. 각각 복사해서 영문진단서 칸에 붙여넣으면 돼. 이름·여권번호·주소는 이 화면에만 있고 저장되지 않아.</p>
+  </div>
+
+  <section class="opts">
+    <div class="row"><label class="lab" for="pname">이름 (여권 영문명)</label>
+      <div class="dose"><input id="pname" class="wide" autocomplete="off" spellcheck="false" placeholder="HONG GILDONG">
+        <button class="copy" data-copy="pname" type="button">이름 복사</button></div></div>
+
+    <div class="row"><label class="lab" for="ppass">여권번호</label>
+      <div class="dose"><input id="ppass" class="wide" autocomplete="off" spellcheck="false" placeholder="M12345678">
+        <button class="copy" data-copy="ppass" type="button">여권번호 복사</button></div></div>
+
+    <div class="row"><label class="lab" for="paddr">주소 (영문)</label>
+      <div class="dose"><input id="paddr" class="wide" autocomplete="off" spellcheck="false" placeholder="11, Haedoji-ro 171beon-gil, Yeonsu-gu, Incheon">
+        <button class="copy" data-copy="paddr" type="button">주소 복사</button></div></div>
+
+    <div class="row"><span class="lab">성별</span>
+      <div class="seg" id="sex">
+        <button type="button" data-v="M" aria-pressed="true">남아 (He)</button>
+        <button type="button" data-v="F" aria-pressed="false">여아 (She)</button>
+      </div></div>
+
+    <div class="row"><span class="lab">약품</span>
+      <div class="seg" id="drug"></div>
+      <input id="other" placeholder="기타 약품명" hidden></div>
+
+    <div class="row"><span class="lab">용량</span>
+      <div class="dose">
+        <input id="dose" inputmode="decimal" value="3">
+        <div class="seg" id="unit">
+          <button type="button" data-v="IU" aria-pressed="true">IU</button>
+          <button type="button" data-v="mg" aria-pressed="false">mg</button>
+        </div>
+        <div class="seg" id="freq">
+          <button type="button" data-v="day" aria-pressed="true">/day (매일)</button>
+          <button type="button" data-v="week" aria-pressed="false">/week (주 1회)</button>
+        </div>
+      </div></div>
+  </section>
+
+  <section class="out">
+    <span class="lab">성장호르몬종류</span>
+    <p id="kind"></p>
+    <button class="copy" data-copy="kind" type="button">종류 복사</button>
+    <span class="lab">내용</span>
+    <p id="text"></p>
+    <button class="copy" data-copy="text" type="button">내용 복사</button>
+    <div class="msg" id="msg" role="status"></div>
+  </section>
+
+  <section class="note">
+    <span class="lab">비고 — 약품 영문명</span>
+    <dl>
+      <div><dt>유트로핀 12IU</dt><dd>Eutropin inj.</dd></div>
+      <div><dt>유트로핀 에코펜</dt><dd>Eutropin Cartridge Inj. 48IU</dd></div>
+      <div><dt>그로트로핀</dt><dd>Growtropin-2 Inj. Cartridge</dd></div>
+      <div><dt>지노트로핀</dt><dd>Genotropin GoQuick Pen Inj. 36IU(12mg)</dd></div>
+      <div><dt>노디트로핀</dt><dd>Norditropin Pre-filled Pen 15mg/1.5mL</dd></div>
+    </dl>
+  </section>
+</div>
+
+<script>
+const DRUGS=[
+ {n:"유트로핀 12IU",s:"Eutropin",k:"Eutropin inj.",u:"IU",f:"day",d:"3"},
+ {n:"유트로핀 에코펜",s:"Eutropin",k:"Eutropin Cartridge Inj. 48IU",u:"IU",f:"day",d:"3"},
+ {n:"그로트로핀",s:"Growtropin",k:"Growtropin-2 Inj. Cartridge",u:"IU",f:"day",d:"3"},
+ {n:"지노트로핀",s:"Genotropin",k:"Genotropin GoQuick Pen Inj. 36IU(12mg)",u:"mg",f:"day",d:"1"},
+ {n:"노디트로핀",s:"Norditropin",k:"Norditropin Pre-filled Pen 15mg/1.5mL",u:"mg",f:"day",d:"1"},
+ {n:"기타",u:"IU",f:"day",d:"3"}];
+const st={sex:"M",drug:"유트로핀 12IU",unit:"IU",freq:"day"};
+const $=id=>document.getElementById(id);
+$("drug").innerHTML=DRUGS.map(x=>`<button type="button" data-v="${x.n}" aria-pressed="${x.n===st.drug}">${x.n}</button>`).join("");
+function press(g,v){$(g).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v))}
+function render(){
+  const M=st.sex==="M";
+  const s=M?"He":"She", p=M?"his":"her", sl=M?"he":"she";
+  const D=DRUGS.find(x=>x.n===st.drug), other=$("other").value.trim()||"___";
+  const name=st.drug==="기타"?other:D.s;
+  $("kind").textContent=st.drug==="기타"?other:D.k;
+  const dose=($("dose").value.trim()||"___")+" "+st.unit+"/"+st.freq;
+  const adv=st.freq==="day"?"daily":"weekly";
+  $("text").textContent=
+`This is to certify that the above-mentioned patient has been diagnosed as stated above. ${s} requires ${adv} subcutaneous injections of human growth hormone (somatropin; ${name}, ${dose}) to improve ${p} final adult height.
+
+For this reason, ${sl} is carrying human growth hormone, together with the injection device and needles required to administer it, for ${p} personal medical use only. The medication must be kept refrigerated (2–8°C) and should be carried in the cabin with a cold pack. Your kind cooperation is greatly appreciated.`;
+  /* 이름·여권번호·주소는 저장하지 않음 — 마지막에 고른 성별·약품·용량만 기억 */
+  try{localStorage.setItem("ghc",JSON.stringify({...st,dose:$("dose").value,other:$("other").value}))}catch(e){}
+}
+function bind(g,key,cb){$(g).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st[key]=b.dataset.v;press(g,b.dataset.v);cb&&cb(b.dataset.v);render()})}
+bind("sex","sex");bind("unit","unit");bind("freq","freq");
+bind("drug","drug",v=>{const d=DRUGS.find(x=>x.n===v);st.unit=d.u;st.freq=d.f;$("dose").value=d.d;press("unit",d.u);press("freq",d.f);$("other").hidden=v!=="기타"});
+$("dose").addEventListener("input",render);$("other").addEventListener("input",render);
+try{const s=JSON.parse(localStorage.getItem("ghc")||"null");if(s&&DRUGS.some(x=>x.n===s.drug)){Object.assign(st,{sex:s.sex,drug:s.drug,unit:s.unit,freq:s.freq});$("dose").value=s.dose??"3";$("other").value=s.other??"";["sex","drug","unit","freq"].forEach(k=>press(k,st[k]));$("other").hidden=st.drug!=="기타"}}catch(e){}
+document.querySelectorAll(".copy").forEach(btn=>btn.addEventListener("click",()=>{const el=$(btn.dataset.copy),t=el.tagName==="INPUT"?(el.id==="paddr"?el.value.trim():el.value.trim().toUpperCase()):el.textContent;
+  navigator.clipboard.writeText(t).then(()=>{$("msg").textContent="복사됨"},()=>{const r=document.createRange();r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$("msg").textContent="선택됨 — Ctrl+C로 복사해줘"});
+  setTimeout(()=>$("msg").textContent="",2500)}));
+render();
+</script>
+</body>
+</html>

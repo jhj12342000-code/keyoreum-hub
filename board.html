@@ -1,10 +1,8 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>키오름 경영 현황판</title><meta name="theme-color" content="#22504a"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>키오름 경영 현황판</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <script>
 // ===== 매달 여기만 갱신 =====
 // 새 달을 넣을 때: MK·M·REV·GH·PUB·VIS 끝에 한 칸씩, ST 끝에 한 칸 추가, DRUG는 최근 달 값으로 교체.
-// 금액은 백만원 단위(×100 = 만원). 화면의 "최근 반영 ○○년 ○월", 약제 제목, 5억 경로 시작점은 자동으로 바뀝니다.
+// 금액은 백만원 단위(×100 = 만원). 화면의 "최근 반영 ○○년 ○월", 약제 제목은 자동으로 바뀝니다.
 const MK=['2025-09','2025-10','2025-11','2025-12','2026-01','2026-02','2026-03','2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10','2026-11']; // 월 키(연-월), M과 같은 길이
 const M=['9월','10월','11월','12월','1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월'];                                   // 화면에 보이는 월 이름
 const REV=[1.29,26.49,37.85,51.64,68.61,108.07,116.38,116.79,163.19,162.34,230.99,244.14,245.18,247.41,236.08]; // 월매출
@@ -41,33 +39,33 @@ const ITEM_FROM='2026-11'; // 이 달부터 실적 순이익을 항목별(매출
 const FIXP=[ // 기간별 고정비 항목(만원). 순이익 = 매출 − 약값·재료·수수료(RATE) − 이 고정비. bep는 그 기간 손익분기 참고값(계산에는 안 씀)
  {from:'2025-09',bep:10000,items:[ // 개원 준비·초기(2025.9.30 개원). 간호사 2명
   ['임대료 (관리비 포함)',700,'rent'],
-  ['직원 인건비 (2명 · 간호사 2 · 세후 300씩, 4대보험·퇴직금 포함 1인 약 420)',840,'pay','추정'],
+  ['직원 인건비 (2명 · 4대보험·퇴직금 포함)',840,'pay','추정'],
   ['마케팅',600,'etc'],['대출 이자',200,'etc'],['소모품·운영비 (세무·보험·전기 등)',400,'etc','추정'],
   ['뷰노 골연령 판독',250,'etc'],['차트·소방·캡스 등 고정비',200,'etc']]},
  {from:'2026-01',bep:10000,items:[ // 인센티브 시작(근속 6개월 이상). 간호사 2명
   ['임대료 (관리비 포함)',700,'rent'],
-  ['직원 인건비 (2명 · 간호사 2 · 세후 300씩, 4대보험·퇴직금 포함 1인 약 420)',840,'pay','추정'],['인센티브',160,'pay'],
+  ['직원 인건비 (2명 · 4대보험·퇴직금 포함)',840,'pay','추정'],['인센티브',160,'pay'],
   ['마케팅',600,'etc'],['대출 이자',200,'etc'],['소모품·운영비 (세무·보험·전기 등)',400,'etc','추정'],
   ['뷰노 골연령 판독',250,'etc'],['차트·소방·캡스 등 고정비',200,'etc']]},
  {from:'2026-05',bep:10700,items:[ // 간호사 3명
   ['임대료 (관리비 포함)',700,'rent'],
-  ['직원 인건비 (3명 · 간호사 3 · 세후 300씩, 4대보험·퇴직금 포함 1인 약 420)',1260,'pay','추정'],['인센티브',160,'pay'],
+  ['직원 인건비 (3명 · 4대보험·퇴직금 포함)',1260,'pay','추정'],['인센티브',160,'pay'],
   ['마케팅',600,'etc'],['대출 이자',200,'etc'],['소모품·운영비 (세무·보험·전기 등)',400,'etc','추정'],
   ['뷰노 골연령 판독',250,'etc'],['차트·소방·캡스 등 고정비',200,'etc']]},
  {from:'2026-06',bep:11300,items:[ // 간호사 3 + 방사선사 1
   ['임대료 (관리비 포함)',700,'rent'],
-  ['직원 인건비 (4명 · 간호사 3·방사선사 1 · 세후 300씩, 4대보험·퇴직금 포함 1인 약 420)',1680,'pay','추정'],['인센티브',160,'pay'],
+  ['직원 인건비 (4명 · 4대보험·퇴직금 포함)',1680,'pay','추정'],['인센티브',160,'pay'],
   ['마케팅',600,'etc'],['대출 이자',200,'etc'],['소모품·운영비 (세무·보험·전기 등)',400,'etc','추정'],
   ['뷰노 골연령 판독',250,'etc'],['차트·소방·캡스 등 고정비',200,'etc']]},
  {from:'2026-07',bep:12000,items:[ // 간호사 4 + 방사선사 1 + 행정실장 1
   ['임대료 (관리비 포함)',700,'rent'],
-  ['직원 인건비 (6명 · 간호사 4·방사선사·행정실장 · 세후 300씩, 4대보험·퇴직금 포함 1인 약 420)',2520,'pay','추정'],['인센티브',160,'pay'],
+  ['직원 인건비 (6명 · 4대보험·퇴직금 포함)',2520,'pay','추정'],['인센티브',160,'pay'],
   ['마케팅',600,'etc'],['대출 이자',200,'etc'],['소모품·운영비 (세무·보험·전기 등)',400,'etc','추정'],
   ['뷰노 골연령 판독',250,'etc'],['차트·소방·캡스 등 고정비',200,'etc']]},
  {from:'2026-11',bep:12000,items:[ // 옆호실(219호) 확장 · 임상병리사 +280 · 인센티브 규칙 변경. 손익분기는 1.2억으로 확정(원장님 2026-12-04) — 소모품·운영비를 270으로 잡아 항목별 계산의 손익분기(고정비 ÷ 매출 1원당 남는 비율)가 1.2억이 되게 맞춤
   // 임대료(원장님 2026-12-04): 220·221호 480 + 219호 210 = 690, VAT 10% 별도(면세 사업자라 환급 없음) → 759, 관리비 약 150 → 909
   ['임대료 (관리비 포함)',909,'rent'],
-  ['직원 인건비 (7명 · 간호사 4·방사선사·임상병리사·행정실장 · 세후 300씩(임상병리사 280), 4대보험·퇴직금 포함 1인 약 420(임상병리사 약 390))',2910,'pay'],['인센티브',160,'pay'],
+  ['직원 인건비 (7명 · 4대보험·퇴직금 포함)',2910,'pay'],['인센티브',160,'pay'],
   ['마케팅',600,'etc'],['대출 이자',200,'etc'],['소모품·운영비 (세무·보험·전기 등)',270,'etc'],
   ['뷰노 골연령 판독',250,'etc'],['차트·소방·캡스 등 고정비',200,'etc']]}
 ];
@@ -77,7 +75,6 @@ const LABREF={from:'2027-01',g:1883,cut:0.28,mast:708,mastNow:779,mastShare:0.30
 const SIMBASE={active:220,ivNow:2,invest:8,payFrom:'2025-10',labFrom:'2026-12',cap:12,capPA:17,conv:12,days:20,vacGH:1.10,othBase:28.8,othPerBA:0.157,baPlan:{'2026-12':220,'2027-01':290,'2027-02':300},convBlend:12}; // cap = 하루 초진 한계(명), capPA = PA 있을 때(2027~), conv = 초진→시작 전환율(%), days = 월 진료일 // baPlan = 예상 초진(달:명, 2026-12-04 추정). 이 달들은 신규 시작 = (지난달 초진 + 이번 달 초진) ÷ 2 × convBlend%(원장님 2026-12-05: 전환율 12% 정도)로 계산하고, 시나리오·슬라이더의 시작 인원은 그다음 달부터 적용. 실적이 들어오면 지난 달은 지웁니다. // vacGH = 방학 달 성장호르몬 1명당 매출 배수(여름 실측 1.2배의 절반만 반영) · othBase/othPerBA = 그 외 매출 = 28.8 + 0.157 × 초진(백만, 2026.5~11 실적으로 맞춘 식) // labFrom = 원내 검사 가동 시작 달('2027-01' 식). 정해지기 전(null)에는 시뮬레이션 순이익도 실적과 같은 식 // payFrom = 투자 회수를 세기 시작하는 달(개원 뒤 첫 정상 영업월부터의 순이익을 모두 회수로 셈)
 // 분석 칸 맨 아래에 그대로 보여주는 손으로 쓴 메모(자동 계산 아님). 실적이 나오면 지우거나 고칩니다. [제목, [줄...]]
 const MEMO=null; // 예: ['제목',['첫 줄','둘째 줄']]
-// LATEST_LABEL('2026년 9월')은 MK 마지막 값에서 자동으로 만들어집니다.
 // ===== 갱신 블록 끝 — 아래는 건드리지 않는 코드 =====
 </script>
 <style>
@@ -98,7 +95,7 @@ html[data-dir="b"]::view-transition-new(root){animation:kv-b-in .25s cubic-bezie
 :root{
   --bg:#f2efe8; --surface:#faf8f3; --fg:#2b2b28; --muted:#6f6a60; --line:#e3ded3; --head:#22504a; --on-head:#ffffff; --tab:rgba(255,255,255,.12);
   --gh:#22504a; --gh-soft:#a9c9c0; --puberty:#b8862c; --other:#cfc8b8;
-  --accent:#22504a; --good:#2e7d4f; --warn:#a8741a; --proj:#7fa39b;
+  --accent:#22504a; --good:#2e7d4f; --warn:#8a5a0c; --proj:#7fa39b;
   --display:system-ui,-apple-system,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
   --body:system-ui,-apple-system,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
 }
@@ -151,7 +148,9 @@ h2{font-family:var(--display);font-size:1.12rem;font-weight:700;margin:0;text-wr
 .dash{display:inline-block;width:16px;height:0;border-top:2px dashed var(--warn);margin-right:6px;vertical-align:4px}
 .dash.m{border-top-color:var(--muted)}
 table{width:100%;border-collapse:collapse;font-size:.88rem}
-@media (max-width:640px){#drugTbl .x{display:none}#drugTbl{font-size:.8rem}#drugTbl th,#drugTbl td{padding:6px}#drugTbl th{white-space:normal}#drugTbl .nm small{display:block;font-size:.72rem;color:var(--muted);white-space:normal}}
+@media (max-width:760px){#drugTbl .x,#simTbl .x{display:none}}
+@media (max-width:340px){#simTbl{font-size:.72rem}#simTbl small{font-size:.9em}}
+@media (max-width:640px){#drugTbl{font-size:.8rem}#drugTbl th,#drugTbl td{padding:6px}#drugTbl th{white-space:normal}#drugTbl .nm small{display:block;font-size:.72rem;color:var(--muted);white-space:normal}}
 a{color:var(--accent)}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 th{font-weight:500;color:var(--muted);font-size:.78rem}
@@ -265,9 +264,9 @@ details.how .note{max-width:70ch;margin-top:6px}
     <summary class="sec-head"><h2>2027 시뮬레이션</h2><span class="note">조건을 바꾸면 바로 다시 계산 · 세전 추정</span></summary>
     <div class="panel sim">
       <div class="chips" role="group" aria-label="시나리오">
-        <button class="chip" type="button" data-p="low">보수</button>
+        <button class="chip" type="button" data-p="low" aria-pressed="false">보수</button>
         <button class="chip" type="button" data-p="base" aria-pressed="true">기본</button>
-        <button class="chip" type="button" data-p="high">낙관</button>
+        <button class="chip" type="button" data-p="high" aria-pressed="false">낙관</button>
       </div>
       <details class="how" id="simCtl"><summary>조건 직접 바꾸기</summary>
       <div class="ctl">
@@ -325,8 +324,7 @@ function model(i){const R=REV[i]*100,G=GH[i]*100,P=PUB[i]*100,O=R-G-P;
   const one=NETADJ[MK[i]]||null;
   const item=MK[i]>=ITEM_FROM, B=fp.bep||12000; // ITEM_FROM 이전 달은 그때 쓰던 (매출 − 손익분기) × 50% 식 그대로 둠
   const net=(item?R-vs-fs:(R<=40000?(R-B)*0.5:(40000-B)*0.5+(R-40000)*0.48))+(one?one[0]:0);
-  const adj=item?0:(R-net+(one?one[0]:0))-(vs+fs);
-  return {R,G,P,O,v,vs,fs,adj,net,fp,grp,one,item}}
+  return {R,G,P,O,v,vs,fs,net,fp,grp,one,item}}
 const W0=v=>Math.round(v).toLocaleString('ko-KR');
 const PREP=i=>MK[i]==='2025-09'; // 개원 준비 달(9.30 하루 진료) — 매출·순이익 숫자 대신 '개원 준비'로 표시
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -346,7 +344,7 @@ function axisY(svg,W,L,T,H,max,step,unit,f){
 }
 function drawRev(){
   // 만원 단위 세로축은 데이터에 맞춰 자동. 막대 = 매출 구성, 선+점 = 추정 순이익(model(i).net)
-  const s=document.getElementById('revChart');s.innerHTML='';const W=PHONE.matches?640:900,Hh=318,L=58,T=24,H=260;s.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
+  const s=document.getElementById('revChart');s.innerHTML='';const W=PHONE.matches?430:900,Hh=318,L=58,T=24,H=260;s.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
   const idx=visIdx(M.length,6),n=idx.length,nets=idx.filter(i=>!PREP(i)).map(i=>model(i).net),revs=idx.map(i=>REV[i]*100);
   s.setAttribute('aria-label',`${ymLabel(MK[idx[0]])}부터 ${ymLabel(MK[idx[n-1]])}까지 월별 매출 막대그래프와 추정 순이익 선`);
   const hi=Math.max(5000,ceilTo(Math.max(...revs,...nets)*1.1,5000));
@@ -372,7 +370,7 @@ function drawRev(){
     s.appendChild(el('text',{x:v<0?x-8:x,y:v<0?y+5:y-14,'text-anchor':v<0?'end':'middle','font-size':nf,'font-weight':600,fill:css('--fg'),stroke:css('--surface'),'stroke-width':4,'paint-order':'stroke','stroke-linejoin':'round'},(v<0?'−':'')+W0(Math.abs(v))))});
 }
 function drawBA(){
-  const s=document.getElementById('baChart');if(!s)return;s.innerHTML='';const W=PHONE.matches?640:900,Hh=354,L=48,T=130,H=180,LT=48,LH=50;s.setAttribute('viewBox',`0 0 ${W} ${Hh}`); // 위 띠(LT~LT+LH) = 전환율 선, 아래 = 초진 막대 — 서로 겹치지 않게 나눔
+  const s=document.getElementById('baChart');if(!s)return;s.innerHTML='';const W=PHONE.matches?430:900,Hh=354,L=48,T=130,H=180,LT=48,LH=50;s.setAttribute('viewBox',`0 0 ${W} ${Hh}`); // 위 띠(LT~LT+LH) = 전환율 선, 아래 = 초진 막대 — 서로 겹치지 않게 나눔
   const idx=visIdx(M.length,6),n=idx.length,val=i=>isNum(BA[i])?BA[i]:null;
   const nums=idx.map(val).filter(v=>v!=null);
   const max=Math.max(50,ceilTo(Math.max(0,...nums)*1.15,50));axisY(s,W,L,T,H,max,max>300?100:50);
@@ -388,8 +386,8 @@ function drawBA(){
     const st=stAt(i);if(st!=null&&v>0)pts.push([cx,st/v,st]);});
   // 전환율 선: 위쪽 띠에 따로 그림(0~30%를 띠 높이에 맞춤). 모든 점에 % 표시
   if(pts.length>1){const Y=r=>LT+LH-Math.min(r,0.3)/0.3*LH,pf=n>12?12:(n<=8?16:13);
-    s.appendChild(el('text',{x:L-8,y:LT+LH/2+4,'text-anchor':'end','font-size':PHONE.matches?15:12,fill:css('--muted')},'전환율'));
-    s.appendChild(el('text',{x:L-8,y:LT+LH/2-(PHONE.matches?14:12),'text-anchor':'end','font-size':PHONE.matches?15:12,fill:css('--muted')},'시작'));
+    s.appendChild(el('text',{x:L-8,y:LT+LH/2+4,'text-anchor':'end','font-size':12,fill:css('--muted')},'전환율'));
+    s.appendChild(el('text',{x:L-8,y:LT+LH/2-12,'text-anchor':'end','font-size':12,fill:css('--muted')},'시작'));
     s.appendChild(el('line',{x1:L,x2:W-8,y1:LT+LH+16,y2:LT+LH+16,stroke:css('--line')||'#ddd','stroke-width':1,'stroke-dasharray':'3 4'}));
     s.appendChild(el('path',{d:pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+Y(p[1]).toFixed(1)).join(' '),fill:'none',stroke:css('--gh'),'stroke-width':2.5,'stroke-linejoin':'round'}));
     pts.forEach((p,i)=>{const last=i===pts.length-1;s.appendChild(el('circle',{cx:p[0],cy:Y(p[1]),r:last?4.5:3.5,fill:css('--gh')}));
@@ -401,13 +399,8 @@ function analysis(){
   const n=M.length,L=LAST;if(n<2){box.innerHTML='<p>두 달 이상 데이터가 쌓이면 분석이 표시됩니다.</p>';return}
   const mon=i=>MK[i]?+MK[i].slice(5,7):(i+1);
   const money=mm=>mm>=100?fmt(mm/100,2)+'억':W0(mm*100)+'만';
-  const pct=(a,b)=>b?Math.round(a/b*100):0;
-  const sgn=v=>(v>0?'+':'')+v;
+  const sgn=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
   const oth=i=>REV[i]-GH[i]-PUB[i];
-  const act=i=>{let s=0;for(let k=0;k<=i+ST_OFFSET&&k<ST.length;k++)s+=isNum(ST[k])?ST[k]:0;return s};
-  const share=i=>`성장호르몬 ${pct(GH[i],REV[i])}% · 사춘기 지연제 ${pct(PUB[i],REV[i])}% · 그 외 ${pct(oth(i),REV[i])}%`;
-  const ml=i=>MK[i]?MK[i].slice(2,4)+'.'+(+MK[i].slice(5,7)):M[i];
-  let B=0;for(let i=0;i<=L;i++){if(REV[i]>=10){B=i;break}} // 첫 정상 영업월(매출 1천만 이상)
   const out=[];
   // 1. 이번 달 달라진 점 (세 줄)
   {const man=v=>sgn(Math.round(v*100)).replace(/(\d)(?=(\d{3})+$)/g,'$1,')+'만',li=[];
@@ -430,7 +423,7 @@ function analysis(){
   const su=idxY([7,8],sy),pre=idxY([5,6],sy),post=idxY([9],sy);
   if(su.length){const v1=avgOf(su,visAt),v0=avgOf(pre,visAt),o1=avgOf(su,oth),o0=avgOf(pre,oth),s1=avgOf(su,stAt),s0=avgOf(pre,stAt),s2=avgOf(post,stAt);
     let t=`<b>${sy} 여름방학(7~8월)</b>: `;
-    if(v1&&v0)t+=`환자 ${W0(v1)}명/월로 5~6월 대비 ${sgn(Math.round((v1-v0)/v0*100))}%, `;
+    if(v1&&v0)t+=`내원 ${W0(v1)}명/월로 5~6월 대비 ${sgn(Math.round((v1-v0)/v0*100))}%, `;
     if(o1&&o0)t+=`검사·진찰 매출 ${money(o0)} → ${money(o1)}. `;
     if(s1!=null&&s0!=null)t+=`신규 시작은 월 ${fmt(s1,0)}명으로 5~6월(${fmt(s0,0)}명)과 ${Math.abs(s1-s0)<4?'비슷':s1>s0?'많음':'적음'}`;
     if(s2!=null)t+=`, 9월 ${fmt(s2,0)}명${s1!=null&&s2>s1?' — 방학에 초진·검사, 개학 후 시작하는 1~2개월 지연이 보입니다':''}.`;else t+='.';
@@ -438,16 +431,12 @@ function analysis(){
   const wAll=idx([1,2]),wy=wAll.length?yr(wAll[wAll.length-1]):0; // 가장 최근 겨울(전년 12월 + 1~2월)
   const wi=idxY([12],wy-1).concat(idxY([1,2],wy)),wpost=idxY([3,4],wy);
   if(wi.length>=2){const s1=avgOf(wi,stAt),s2=avgOf(wpost,stAt),v1=avgOf(wi,visAt);
-    let t=`<b>${wy-1}~${wy} 겨울방학(12~2월)</b>: 신규 시작 월 ${s1!=null?fmt(s1,0):'-'}명`+(v1?`, 환자 ${W0(v1)}명/월`:'');
+    let t=`<b>${wy-1}~${wy} 겨울방학(12~2월)</b>: 신규 시작 월 ${s1!=null?fmt(s1,0):'-'}명`+(v1?`, 내원 ${W0(v1)}명/월`:'');
     if(s2!=null)t+=`, 직후 3~4월 ${fmt(s2,0)}명`;
     t+='. 여름과 같은 지연 패턴이면 겨울방학 성과는 12월이 아니라 2~3월 신규 수로 판단하는 게 맞습니다.';
     seas.push(`<li>${t}</li>`)}
   if(seas.length)out.push(`<h3>방학 시즌</h3><ul>${seas.join('')}</ul>`);
   if(typeof MEMO!=='undefined'&&MEMO)out.push(`<h3>${MEMO[0]}</h3><ul>${MEMO[1].map(x=>'<li>'+x+'</li>').join('')}</ul>`);
-  // 6. 약제
-  if(DRUG.length){const tot=DRUG.reduce((a,d)=>a+d[1],0),sorted=[...DRUG].sort((a,b)=>b[1]-a[1]);
-    const known=DRUG.filter(d=>d[2]!=null),wm=known.reduce((a,d)=>a+d[1]*d[2],0)/known.reduce((a,d)=>a+d[1],0);
-    }
   box.innerHTML=out.join('');
 }
 function tables(){
@@ -491,12 +480,12 @@ function showMonth(i){
   const tag=x=>sinceTag(m.fp,x),gtag=a=>a.map(tag).find(Boolean)||'';
   const sub=(g,a)=>a.map(x=>`<tr class="sub g-${g}" hidden><td>${x[0]}${x[3]?` <em>${x[3]}</em>`:''}${tag(x)}</td><td>${W0(x[1])}</td></tr>`).join('');
   let h=`<div class="mk">
-   <div><span class="k">${ymLabel(MK[i])||M[i]} 매출</span>${PREP(i)?'<span class="v na">개원 준비</span><span class="d flat">9월 30일 하루 진료</span>':`<span class="v">${W0(REV[i]*100)}<small>만원</small></span><span class="d ${ch>=0?'up':'dn'}">${ch==null?(i&&PREP(i-1)?'개원 첫 달':'첫 달'):'전월 대비 '+(ch>=0?'+':'')+fmt(ch)+'%'}</span>`}</div>
-   <div><span class="k">추정 순이익 (세전)</span>${PREP(i)?'<span class="v na">개원 준비</span><span class="d flat">비교에서 제외</span>':`<span class="v">${m.net<0?'적자':W0(m.net)}<small>${m.net<0?W0(-m.net)+'만원':'만원'}</small></span><span class="d flat">매출의 ${m.net<0?'−':''}${Math.round(Math.abs(m.net)/m.R*100)}%</span>`}</div>
-   <div><span class="k">내원</span>${vis==null?'<span class="v na">미입력</span><span class="d flat">내원 수를 아직 안 넣음</span>':`<span class="v">${vis}<small>명</small></span><span class="d flat">${PREP(i)?'9월 30일 하루 진료':`하루 약 ${Math.round(vis/days)}명 (진료 ${days}일${dayKnown?'':' 추정'})`}</span>`}</div>
+   <div><span class="k">${ymLabel(MK[i])||M[i]} 매출</span>${PREP(i)?'<span class="v na">개원 준비</span><span class="d flat">9월 30일 하루 진료</span>':`<span class="v">${W0(REV[i]*100)}<small>만원</small></span><span class="d ${ch>=0?'up':'dn'}">${ch==null?(i&&PREP(i-1)?'개원 첫 달':'첫 달'):'전월 대비 '+(ch>=0?'+':'−')+fmt(Math.abs(ch))+'%'}</span>`}</div>
+   <div><span class="k">추정 순이익 (세전)</span>${PREP(i)?'<span class="v na">개원 준비</span><span class="d flat">비교에서 제외</span>':`<span class="v">${m.net<0?'적자 ':W0(m.net)}<small>${m.net<0?W0(-m.net)+'만원':'만원'}</small></span><span class="d flat">매출의 ${m.net<0?'−':''}${Math.round(Math.abs(m.net)/m.R*100)}%</span>`}</div>
+   <div><span class="k">내원</span>${vis==null?'<span class="v na">미입력</span><span class="d flat">내원 수를 아직 안 넣음</span>':`<span class="v">${vis}<small>명</small></span><span class="d flat">${PREP(i)?'':`하루 약 ${Math.round(vis/days)}명 (진료 ${days}일${dayKnown?'':' 추정'})`}</span>`}</div>
    <div><span class="k">성장호르몬 신규 시작</span>${st==null?'<span class="v na">미입력</span>':`<span class="v">${st}<small>명</small></span>`}<span class="d flat">성장호르몬 매출 ${W0(GH[i]*100)}만</span></div>
-   <div><span class="k">초진 (골연령 촬영)</span>${ba==null?'<span class="v na">미입력</span>':`<span class="v">${ba}<small>건</small></span><span class="d flat">${PREP(i)?'':st!=null&&ba>0?'전환율 '+Math.round(st/ba*100)+'%':'전환율 계산 불가'}${pba&&st!=null?' · 전월 초진 대비 '+Math.round(st/pba*100)+'%':''}</span>`}</div>
-   <div><span class="k">하루 매출</span>${days?`<span class="v">${W0(REV[i]*100/days)}<small>만원</small></span><span class="d flat">${PREP(i)?'9월 30일 하루 진료':dayKnown?'매출 ÷ 진료일':'진료일 추정'}</span>`:'<span class="v na">미입력</span>'}</div>
+   <div><span class="k">초진 (골연령 촬영)</span>${ba==null?'<span class="v na">미입력</span>':`<span class="v">${ba}<small>건</small></span><span class="d flat">${PREP(i)?'':st!=null&&ba>0?'전환율 '+Math.round(st/ba*100)+'%':'전환율 계산 불가'}${pba&&st!=null&&!PREP(i-1)?' · 전월 초진 대비 '+Math.round(st/pba*100)+'%':''}</span>`}</div>
+   <div><span class="k">하루 매출</span>${days?`<span class="v">${W0(REV[i]*100/days)}<small>만원</small></span><span class="d flat">${PREP(i)?'':dayKnown?'매출 ÷ 진료일':'진료일 추정'}</span>`:'<span class="v na">미입력</span>'}</div>
   </div>
   <div><div class="mix"><i style="width:${m.G/m.R*100}%;background:var(--gh)"></i><i style="width:${m.P/m.R*100}%;background:var(--puberty)"></i><i style="width:${m.O/m.R*100}%;background:var(--other)"></i></div>
    <div class="legend"><span><i class="sw" style="background:var(--gh)"></i>성장호르몬 ${Math.round(m.G/m.R*100)}%</span><span><i class="sw" style="background:var(--puberty)"></i>사춘기 지연제 ${Math.round(m.P/m.R*100)}%</span><span><i class="sw" style="background:var(--other)"></i>그 외 ${Math.round(m.O/m.R*100)}%</span></div></div>
@@ -512,6 +501,7 @@ function showMonth(i){
    <tr class="sum"><td>비용 합계</td><td>${W0(m.vs+m.fs)}</td></tr>
    ${m.one?`<tr><td>일회성 반영: ${m.one[1]}</td><td>${m.one[0]<0?'−':'+'}${W0(Math.abs(m.one[0]))}</td></tr>`:''}
    <tr class="res"><td>추정 순이익${m.item?(m.one?' (일회성 포함)':''):' (예전 50% 식)'}</td><td>${PREP(i)?'개원 준비':(m.net<0?'−'+W0(-m.net):W0(m.net))}</td></tr></tbody></table></div>
+  ${m.item||PREP(i)?'':'<div class="note">이 달 순이익은 그때 쓰던 식(매출에서 손익분기를 뺀 금액의 50%)으로 계산한 값이라, 매출에서 위 비용 합계를 뺀 금액과 다릅니다.</div>'}
   ${i===LAST?'':`<div class="note" id="mnote">${note(i)}</div>`}
   ${todo(i)}`;
   document.getElementById('mcard').innerHTML=h;
@@ -555,12 +545,12 @@ function simRun(p){
     if(ym>=LABREF.from){ // 2027.1 검체검사 개편: 급여 검사 수가 인하 + MAST는 의원 몫(위탁관리료)만 받음
       const mastNew=LABREF.mast*(1-LABREF.cut)*LABREF.mastShare, gCut=LABREF.g*LABREF.cut;
       oth-=(gCut+(LABREF.mastNow-mastNew))*kO/100;
-      labAdj=-RATE.oth*(gCut-mastNew)*kO; // 수가 인하분은 원가가 줄지 않아 전액 이익 감소, MAST 새 몫은 원가가 없어 전액 이익 — 아래 70% 식과의 차이를 맞춤
+      labAdj=-RATE.oth*(gCut-mastNew)*kO; // 수가 인하분은 원가가 줄지 않아 전액 이익 감소, MAST 새 몫은 원가가 없어 전액 이익 — 아래 순이익 식(그 외 × 75%)과의 차이를 맞춤
     }
     const R=gh+pub+oth+iv,Rm=R*100;
     // 순이익 = 매출 종류별 이익률 − 카드 수수료 − 고정비(항목별). 성장호르몬은 약제별 가중 이익률(GHM), 사춘기 지연제는 1−RATE.pub,
-    // 그 외(검사·수액)는 원내 검사 가동 뒤 70%(원장님 기준)·그 전은 1−RATE.oth. 인센티브는 그 달 매출·시작 인원으로 규칙대로 계산.
-    const lab=!!SIMBASE.labFrom&&ym>=SIMBASE.labFrom, inc=incentAt(ym,Rm,Math.round(N)), fixed=p.fix+(inc?inc.total:0);
+    // 그 외(검사·수액)는 1−RATE.oth. 인센티브는 그 달 매출·시작 인원으로 규칙대로 계산.
+    const inc=incentAt(ym,Rm,Math.round(N)), fixed=p.fix+(inc?inc.total:0);
     const net=gh*100*GHM+pub*100*(1-RATE.pub)+(oth+iv)*100*(1-RATE.oth)+labAdj-Rm*RATE.card-fixed;
     out.push({y,m,A,N,N0,capped,gh,pub,oth,iv,R,net,ba,plan,fixed});
   }
@@ -586,19 +576,18 @@ function drawSim(){
    `<div class="kpi"><span class="k">2027년 순이익 (세전)</span><span class="v">${fmt(tN/10000,1)}<small>억</small></span><span class="d flat">월평균 ${fmt(tN/120000,2)}억</span></div>`+
    `<div class="kpi"><span class="k">투자금 ${SIMBASE.invest}억 회수</span><span class="v">${hit?'약 '+(r.indexOf(hit)+1)+'개월 뒤':'2028년 이후'}</span><span class="d flat">개원 5억 + 확장 3억</span></div>`;
   // 차트: 최근 실적 6개월 + 시뮬레이션
-  const s=box;s.innerHTML='';const W=PHONE.matches?640:900,Hh=300,Lf=50,T=28,H=220;s.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
+  const s=box;s.innerHTML='';const W=PHONE.matches?430:900,Hh=300,Lf=50,T=28,H=220;s.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
   const act=[];for(let i=Math.max(0,LAST-5);i<=LAST;i++)act.push({lab:M[i],R:REV[i],net:model(i).net,a:1});
   const bars=[...act,...r.map(o=>({lab:(o.m===1?String(o.y).slice(2)+'.':'')+o.m+'월',R:o.R,net:o.net,a:0}))];
   const n=bars.length,max=Math.max(...bars.map(b=>b.R*100))*1.12,step=10000;
   for(let v=0;v<=max;v+=step){const y=T+H-v/max*H;s.appendChild(el('line',{x1:Lf,x2:W-8,y1:y,y2:y,stroke:css('--line')}));s.appendChild(el('text',{x:Lf-6,y:y+4,'text-anchor':'end','font-size':13,fill:css('--muted')},v?(v/10000)+'억':'0'))}
   const gw=(W-Lf-12)/n,bw=gw*0.66,X=i=>Lf+gw*i+(gw-bw)/2,Y=v=>T+H-v/max*H;
-  const gy=Y(50000);if(gy>T){s.appendChild(el('line',{x1:Lf,x2:W-8,y1:gy,y2:gy,stroke:css('--warn'),'stroke-dasharray':'2 4'}));s.appendChild(el('text',{x:Lf+6,y:gy-6,'font-size':13,'font-weight':600,fill:css('--warn')},'목표 5억'))}
   let d='';
   bars.forEach((b,i)=>{const v=b.R*100;
     s.appendChild(el('rect',{x:X(i),y:Y(v),width:bw,height:T+H-Y(v),rx:2,fill:b.a?css('--gh'):css('--proj')}));
     if(i%2===(n-1)%2)s.appendChild(el('text',{x:X(i)+bw/2,y:T+H+20,'text-anchor':'middle','font-size':12,fill:css('--muted')},b.lab));
     d+=(i?'L':'M')+(X(i)+bw/2).toFixed(1)+','+Y(Math.max(0,b.net)).toFixed(1);
-    if(i===n-1||i===act.length-1)s.appendChild(el('text',{x:X(i)+bw/2,y:Y(v)-8,'text-anchor':'middle','font-size':14,'font-weight':700,fill:css('--fg')},fmt(b.R/100,2)+'억'));});
+    if(i===n-1||i===act.length-1)s.appendChild(el('text',{x:PHONE.matches?X(i)+bw:X(i)+bw/2,y:Y(PHONE.matches?Math.max(...bars.slice(Math.max(0,i-3),i+1).map(q=>q.R*100)):v)-8,'text-anchor':PHONE.matches?'end':'middle','font-size':14,'font-weight':700,fill:css('--fg'),stroke:css('--surface'),'stroke-width':4,'paint-order':'stroke','stroke-linejoin':'round'},fmt(b.R/100,2)+'억'));});
   s.appendChild(el('path',{d,fill:'none',stroke:css('--fg'),'stroke-width':2,'stroke-linejoin':'round'}));
   // 표
   let h=`<thead><tr><th>월</th><th class="x">초진</th><th><span class="x">신규 </span>시작</th><th>매출</th><th class="x">성장호르몬</th><th class="x">그 외·수액</th><th class="x">활성 GH</th><th>순이익</th><th class="x">누적 순이익</th><th>통장 순잔액</th></tr></thead><tbody>`;
@@ -618,11 +607,9 @@ document.addEventListener('click',e=>{const c=e.target.closest('.sim .chip');if(
 function drawPayback(){
   const box=document.getElementById('payBody');if(!box)return;
   const pf=SIMBASE.payFrom||MK[0];let cum=0,cnt=0;for(let i=0;i<=LAST;i++)if(MK[i]>=pf){cum+=model(i).net;cnt++}
-  const pm=(+pf.slice(0,4))*12+(+pf.slice(5,7))-2,low=`${String(Math.floor(pm/12)).slice(2)}년 ${pm%12+1}월`;
   const inv=SIMBASE.invest*10000,pct=Math.max(0,Math.min(1,cum/inv)),rest=inv-cum;
   let a=0,c=0;for(let i=Math.max(0,LAST-2);i<=LAST;i++){a+=model(i).net;c++}const avg=a/c;
-  const ymk=k=>`${k.slice(2,4)}년 ${+k.slice(5,7)}월`;
-  let eta='–',etaD='';
+    let eta='–',etaD='';
   if(rest<=0){eta='회수 완료'}
   else{ // 매출이 계속 늘고 있으므로 최근 속도 고정이 아니라 2027 시뮬레이션 '기본' 시나리오의 순이익을 쌓아 8억에 닿는 달을 찾음
     const r=simRun({...SIMP.base});let cc=cum,k=-1;for(let j=0;j<r.length;j++){cc+=r[j].net;if(cc>=inv){k=j;break}}
@@ -633,11 +620,11 @@ function drawPayback(){
     <div class="gz-top"><span class="gz-v">${eok(cum)}<small>억</small></span><span class="gz-t">/ ${SIMBASE.invest}억 · ${Math.round(cum/inv*100)}% 회수</span></div>
     <div class="gz-bar" role="img" aria-label="투자금 ${SIMBASE.invest}억 중 ${Math.round(cum/inv*100)}% 회수"><i style="width:${(pct*100).toFixed(1)}%"></i></div>
     <div class="kpis">
-      <div class="kpi"><span class="k">남은 금액</span><span class="v">${eok(Math.max(0,rest))}<small>억</small></span><span class="d flat">${cnt?LATEST_LABEL+'까지 반영':ymk(pf)+' 실적부터 반영'}</span></div>
+      <div class="kpi"><span class="k">남은 금액</span><span class="v">${eok(Math.max(0,rest))}<small>억</small></span><span class="d flat">${cnt?LATEST_LABEL+'까지 반영':ymLabel(pf)+' 실적부터 반영'}</span></div>
       <div class="kpi"><span class="k">최근 ${c}개월 월평균 순이익</span><span class="v">${W0(avg)}<small>만</small></span><span class="d flat">세전 추정</span></div>
       <div class="kpi"><span class="k">지금 추세라면 회수</span><span class="v">${eta}</span><span class="d flat">${etaD}</span></div>
     </div>
-    <div class="note">투자금 ${SIMBASE.invest}억에 대해 ${ymk(pf)} 실적부터의 순이익(초기 적자 포함)을 모두 회수로 쌓습니다. 회수 시점은 매출이 계속 느는 추세를 넣어, 아래 2027 시뮬레이션의 기본 시나리오 순이익을 이어 붙여 계산합니다(조건은 시뮬레이션에서 바꿔볼 수 있음).</div>
+    <div class="note">투자금 ${SIMBASE.invest}억에 대해 ${ymLabel(pf)} 실적부터의 순이익(초기 적자 포함)을 모두 회수로 쌓습니다. 회수 시점은 매출이 계속 느는 추세를 넣어, 아래 2027 시뮬레이션의 기본 시나리오 순이익을 이어 붙여 계산합니다(조건은 시뮬레이션에서 바꿔볼 수 있음).</div>
   </div>`;
 }
 function all(){drawRev();drawBA();drawPayback();drawSim();}

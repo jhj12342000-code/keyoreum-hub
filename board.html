@@ -73,8 +73,24 @@ const FIXP=[ // 기간별 고정비 항목(만원). 순이익 = 매출 − 약�
 // LABREF = 2027년 1월 검체검사 개편 반영용, 2026-10 씨젠 명세 기준(만원/월). g = 원내로 하는 급여 검사 기준가(2,354만 × 급여 80%), cut = 급여 검사 수가 평균 인하율, mast = MAST 기준가(62건), mastNow = 지금 의원이 받는 MAST 매출(기준가 + 관리료 10%), mastShare = 개편 후 의원 몫(기본 25% + 조건부 0~10%의 중간), ige = 앞으로 따로 내지 않는 IgE 매출
 const LABREF={from:'2027-01',g:1883,cut:0.28,mast:708,mastNow:779,mastShare:0.30,ige:105,oth:68.9}; // oth = 기준 달(2026-10)의 그 외 매출(백만) — 검사량이 그때의 몇 배인지 재는 기준
 const SIMBASE={active:220,ivNow:2,invest:8,payFrom:'2025-10',labFrom:'2026-12',cap:12,capPA:17,conv:12,days:20,vacGH:1.10,othBase:28.8,othPerBA:0.157,baPlan:{'2026-12':220,'2027-01':290,'2027-02':300},convBlend:12}; // cap = 하루 초진 한계(명), capPA = PA 있을 때(2027~), conv = 초진→시작 전환율(%), days = 월 진료일 // baPlan = 예상 초진(달:명, 2026-12-04 추정). 이 달들은 신규 시작 = (지난달 초진 + 이번 달 초진) ÷ 2 × convBlend%(원장님 2026-12-05: 전환율 12% 정도)로 계산하고, 시나리오·슬라이더의 시작 인원은 그다음 달부터 적용. 실적이 들어오면 지난 달은 지웁니다. // vacGH = 방학 달 성장호르몬 1명당 매출 배수(여름 실측 1.2배의 절반만 반영) · othBase/othPerBA = 그 외 매출 = 28.8 + 0.157 × 초진(백만, 2026.5~11 실적으로 맞춘 식) // labFrom = 원내 검사 가동 시작 달('2027-01' 식). 정해지기 전(null)에는 시뮬레이션 순이익도 실적과 같은 식 // payFrom = 투자 회수를 세기 시작하는 달(개원 뒤 첫 정상 영업월부터의 순이익을 모두 회수로 셈)
-// 분석 칸 맨 아래에 그대로 보여주는 손으로 쓴 메모(자동 계산 아님). 실적이 나오면 지우거나 고칩니다. [제목, [줄...]]
-const MEMO=null; // 예: ['제목',['첫 줄','둘째 줄']]
+// 분석 칸에 그대로 보여주는 손으로 쓴 글(자동 계산 아님, 원장님 2026-12-07: 매달 자료를 받으면 새로 씀).
+// month가 마지막 실적 달(MK 끝)과 같을 때만 자동 문장 대신 이 글을 보여주고, 다르면(새 달을 넣고 아직 안 썼으면) 자동 문장으로 돌아갑니다.
+// {month:'연-월', title:'한 줄 평', sections:[[소제목,[줄...]],...]}
+const MEMO={month:'2026-11',title:'11월 한 줄 평: 손님은 줄었는데 단골이 버텨준 달',sections:[
+ ['매출 2.36억, 전월보다 1,133만 적음',[
+  '줄어든 건 대부분 "그 외"(진찰·검사)에서 나왔습니다. 초진이 158건으로 4월 이후 가장 적어서 그 외 매출이 1,687만 빠졌습니다.',
+  '반대로 성장호르몬은 797만 늘었습니다. 매출의 72%가 성장호르몬으로, 개원 이후 가장 높은 비중입니다.',
+  '새로 오는 사람이 줄어도 맞고 있는 220명이 매달 78만씩 받쳐주는 구조가 처음으로 숫자에 보인 달입니다.']],
+ ['신규 시작 20명: 적게 왔지만 잘 넘어왔다',[
+  '초진은 21% 줄었는데 시작은 2명만 줄었습니다. 전환율은 11%에서 13%로 올랐습니다.',
+  '초진 8명 중 1명이 주사를 시작한 셈입니다.']],
+ ['순이익 6,034만: 690만은 씨젠의 은총',[
+  '씨젠 무료 달이라 검사비가 890만 대신 200만만 나갔습니다. 이걸 빼면 5,344만으로, 10월(6,371만)보다 1,000만쯤 낮습니다.',
+  '12월부터는 검사비가 다시 제값으로 나가니, 11월 숫자를 기준선으로 삼으면 안 됩니다.']],
+ ['방학이 온다: 지난 여름이 남긴 힌트',[
+  '지난 여름방학에는 내원이 39% 늘고 검사·진찰 매출이 5,602만에서 7,559만으로 뛰었습니다.',
+  '그런데 주사 시작은 방학 중이 아니라 개학 뒤 9월(30명)에 몰렸습니다. 방학에 검사하고, 고민하고, 개학하면 시작하는 흐름입니다.',
+  '그래서 이번 겨울방학 성적표는 12월이 아니라 2~3월 시작 인원으로 봐야 합니다. 12월에 시작이 적어도 놀랄 일이 아닙니다.']]]};
 // ===== 갱신 블록 끝 — 아래는 건드리지 않는 코드 =====
 </script>
 <style>
@@ -211,6 +227,7 @@ details.how .note{max-width:70ch;margin-top:6px}
 .ana p,.ana li{margin:0;font-size:.9rem;line-height:1.65}
 .ana ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
 .ana b{font-weight:700}
+.ana p.lead{font-size:1.02rem;font-weight:700;line-height:1.45}
 .sim{display:grid;gap:14px}
 .sim .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 22px}
 .sim label{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;font-size:.86rem}
@@ -288,7 +305,7 @@ details.how .note{max-width:70ch;margin-top:6px}
   </details>
 
   <details class="sec fold" id="foldAna">
-    <summary class="sec-head"><h2>분석</h2><span class="note">숫자를 갱신하면 자동으로 다시 씁니다</span></summary>
+    <summary class="sec-head"><h2>분석</h2><span class="note">매달 실적을 넣을 때 새로 씁니다</span></summary>
     <div class="panel ana" id="anaBody"></div>
   </details>
 
@@ -397,6 +414,7 @@ function drawBA(){
 function analysis(){
   const box=document.getElementById('anaBody');if(!box)return;
   const n=M.length,L=LAST;if(n<2){box.innerHTML='<p>두 달 이상 데이터가 쌓이면 분석이 표시됩니다.</p>';return}
+  if(MEMO&&MEMO.month===MK[L]){box.innerHTML=`<p class="lead">${MEMO.title}</p>`+MEMO.sections.map(([h,li])=>`<h3>${h}</h3><ul>${li.map(x=>'<li>'+x+'</li>').join('')}</ul>`).join('');return}
   const mon=i=>MK[i]?+MK[i].slice(5,7):(i+1);
   const money=mm=>mm>=100?fmt(mm/100,2)+'억':W0(mm*100)+'만';
   const sgn=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
@@ -436,7 +454,6 @@ function analysis(){
     t+='. 여름과 같은 지연 패턴이면 겨울방학 성과는 12월이 아니라 2~3월 신규 수로 판단하는 게 맞습니다.';
     seas.push(`<li>${t}</li>`)}
   if(seas.length)out.push(`<h3>방학 시즌</h3><ul>${seas.join('')}</ul>`);
-  if(typeof MEMO!=='undefined'&&MEMO)out.push(`<h3>${MEMO[0]}</h3><ul>${MEMO[1].map(x=>'<li>'+x+'</li>').join('')}</ul>`);
   box.innerHTML=out.join('');
 }
 function tables(){

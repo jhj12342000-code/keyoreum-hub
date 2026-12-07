@@ -188,15 +188,6 @@ ul.facts li::marker{color:var(--accent)}
 #costTbl tr.sub td:first-child{padding-left:22px}
 #costTbl em{font-style:normal;font-size:.7rem;color:var(--warn);border:1px solid var(--warn);border-radius:8px;padding:0 5px;margin-left:4px}
 #mnote{margin-top:4px}
-.zoom{cursor:zoom-in}
-#lb{position:fixed;inset:0;background:var(--bg);z-index:50;display:grid;grid-template-rows:auto 1fr;padding:12px;gap:8px}
-#lb .lbh{display:flex;justify-content:space-between;align-items:center;font-weight:700}
-#lb button{font:inherit;font-weight:700;min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:0 18px;cursor:pointer}
-#lb .lbh span{font-size:.95rem}
-#lb .hint{font-size:.78rem;color:var(--muted);text-align:center;padding-top:6px}
-#lb .lbc{overflow:auto;-webkit-overflow-scrolling:touch}
-#lb svg{width:900px;max-width:none;height:auto;display:block}
-@media (orientation:landscape){#lb svg{width:100%}}
 .dn{color:var(--warn)}
 details.fold>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
 details.fold>summary::-webkit-details-marker{display:none}
@@ -248,15 +239,15 @@ details.how .note{max-width:70ch;margin-top:6px}
   </section>
 
   <section class="sec">
-    <div class="sec-head"><h2>월별 매출 구성과 순이익</h2><span class="note">단위 만원 · 폰은 최근 6개월 · 누르면 크게</span></div>
-    <div class="panel"><svg class="chart zoom" id="revChart" role="img" aria-label="월별 매출 막대그래프와 추정 순이익 선"></svg>
+    <div class="sec-head"><h2>월별 매출 구성과 순이익</h2><span class="note">단위 만원 · 폰은 최근 6개월</span></div>
+    <div class="panel"><svg class="chart" id="revChart" role="img" aria-label="월별 매출 막대그래프와 추정 순이익 선"></svg>
       <div class="legend"><span><i class="sw" style="background:var(--gh)"></i>성장호르몬 주사</span><span><i class="sw" style="background:var(--puberty)"></i>사춘기 지연제</span><span><i class="sw" style="background:var(--other)"></i>그 외 (진찰·검사·수액 등)</span><span><i class="ln"></i>추정 순이익(선)</span></div>
     </div>
   </section>
 
   <section class="sec">
     <div class="sec-head"><h2>초진 수와 성장호르몬 전환율</h2><span class="note">초진 = 골연령 X-ray 촬영 건수(첫 방문 + 6개월 F/U) · 전환율 = 신규 시작 ÷ 초진 · 폰은 최근 6개월</span></div>
-    <div class="panel"><svg class="chart zoom" id="baChart" role="img" aria-label="월별 초진 수와 성장호르몬 전환율"></svg>
+    <div class="panel"><svg class="chart" id="baChart" role="img" aria-label="월별 초진 수와 성장호르몬 전환율"></svg>
       <div class="legend"><span><i class="sw" style="background:var(--other)"></i>초진(골연령 촬영)</span><span><i class="ln"></i>신규 시작(명) · 전환율(선)</span></div>
     </div>
   </section>
@@ -291,7 +282,7 @@ details.how .note{max-width:70ch;margin-top:6px}
       </details>
       <div class="note" id="simCap"></div>
       <div class="kpis" id="simKpi"></div>
-      <svg class="chart zoom" id="simChart" role="img" aria-label="실제 월매출과 2027년까지의 시뮬레이션 매출·순이익"></svg>
+      <svg class="chart" id="simChart" role="img" aria-label="실제 월매출과 2027년까지의 시뮬레이션 매출·순이익"></svg>
       <div class="legend"><span><i class="sw" style="background:var(--gh)"></i>실제 매출</span><span><i class="sw" style="background:var(--proj)"></i>시뮬레이션 매출</span><span><i class="ln"></i>추정 순이익</span></div>
       <div class="tbl"><table id="simTbl"></table></div>
 
@@ -732,16 +723,12 @@ function drawPayback(){
 function all(){drawRev();drawStarts();drawBA();drawLoad();drawMkt();drawPayback();drawProj();drawSim();}
 document.addEventListener('click',e=>{
   const g=e.target.closest('tr.grp');if(g){const k=g.dataset.g,rows=document.querySelectorAll('.g-'+k);const open=rows[0]&&!rows[0].hidden;rows.forEach(r=>r.hidden=open);g.querySelector('.tg').textContent=open?'▾':'▴';return}
-  const sv=e.target.closest('svg.zoom');if(sv&&!e.target.closest('#lb')){const lb=document.createElement('div');lb.id='lb';const title=sv.closest('.sec').querySelector('h2').textContent;
-    lb.innerHTML=`<div class="lbh"><span>${title}</span><button type="button">닫기 ✕</button></div><div class="lbc"></div><div class="hint">화면 아무 곳이나 누르거나 뒤로가기로 닫힘</div>`;const c=sv.cloneNode(true);c.classList.remove('zoom');lb.querySelector('.lbc').appendChild(c);
-    const close=()=>{if(document.getElementById('lb')){lb.remove();if(history.state&&history.state.lb)history.back()}};lb.querySelector('button').onclick=close;lb.onclick=ev=>{if(!ev.target.closest('svg'))close()};history.pushState({lb:1},'');document.body.appendChild(lb);return}
 });
 tables();analysis();all();
 (function(){const f=document.querySelectorAll('details.fold');const set=()=>f.forEach(d=>d.open=!PHONE.matches);set();PHONE.addEventListener('change',set)})();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',all);
 PHONE.addEventListener('change',all);
 (function(){const c=document.getElementById('mcard');let x0=null,y0=null;c.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});c.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx))return;const cur=+document.querySelector('#chips .chip[aria-pressed="true"]').dataset.i;const n=dx<0?cur-1:cur+1;if(n>=0&&n<M.length){showMonth(n);const ch=document.querySelector('#chips .chip[data-i="'+n+'"]');ch&&ch.scrollIntoView({inline:'center',block:'nearest'})}},{passive:true})})();
-window.addEventListener('popstate',()=>{const lb=document.getElementById('lb');if(lb)lb.remove()});
 new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 </script>
 

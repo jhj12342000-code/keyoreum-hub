@@ -3,7 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>
 // ===== 매달 여기만 갱신 =====
-// 새 달을 넣을 때: MK·M·REV·GH·PUB·VIS 끝에 한 칸씩, SM·ST 끝에 한 칸씩 추가, DRUG는 최근 달 값으로 교체.
+// 새 달을 넣을 때: MK·M·REV·GH·PUB·VIS 끝에 한 칸씩, ST 끝에 한 칸 추가, DRUG는 최근 달 값으로 교체.
 // 금액은 백만원 단위(×100 = 만원). 화면의 "최근 반영 ○○년 ○월", 약제 제목, 5억 경로 시작점은 자동으로 바뀝니다.
 const MK=['2025-09','2025-10','2025-11','2025-12','2026-01','2026-02','2026-03','2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10','2026-11']; // 월 키(연-월), M과 같은 길이
 const M=['9월','10월','11월','12월','1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월'];                                   // 화면에 보이는 월 이름
@@ -11,9 +11,8 @@ const REV=[1.29,26.49,37.85,51.64,68.61,108.07,116.38,116.79,163.19,162.34,230.9
 const GH=[0.17,8.28,18.22,30.70,33.81,52.09,57.54,61.94,95.84,100.32,147.97,152.20,172.10,162.57,170.54];       // 그중 성장호르몬 주사
 const PUB=[0,0.78,1.63,1.57,2.00,2.92,4.46,5.48,8.45,8.88,11.05,12.74,14.84,15.91,13.48];                // 그중 사춘기 지연제
 const VIS=[9,153,171,219,352,470,542,510,626,612,808,917,771,816,739];                            // 환자 수(명, 진료비 산정내역 기준)
-// 성장호르몬 신규 시작. SM/ST는 MK와 같은 달부터 시작(2025.9~). ST_OFFSET은 SM이 MK보다 앞서 시작할 때만 그 칸 수.
+// 성장호르몬 신규 시작. ST는 MK와 같은 달부터 시작(2025.9~). ST_OFFSET은 ST가 MK보다 앞서 시작할 때만 그 칸 수.
 const ST_OFFSET=0;
-const SM=['25.9','10','11','12','26.1','2','3','4','5','6','7','8','9','10','11'];
 const ST=[1,10,13,8,16,21,16,18,28,13,27,21,30,22,20];
 // 초진 근사: 골연령 X-ray(ba, G6501+G6501600) 처방 횟수. 재진은 BA를 안 찍으므로 초진으로 봐도 무방(6개월 F/U 일부 포함). MK와 같은 달부터.
 const BA=[6,74,70,80,170,193,152,142,182,194,288,316,198,200,158];
@@ -389,8 +388,8 @@ function drawBA(){
     const st=stAt(i);if(st!=null&&v>0)pts.push([cx,st/v,st]);});
   // 전환율 선: 위쪽 띠에 따로 그림(0~30%를 띠 높이에 맞춤). 모든 점에 % 표시
   if(pts.length>1){const Y=r=>LT+LH-Math.min(r,0.3)/0.3*LH,pf=n>12?12:(n<=8?16:13);
-    s.appendChild(el('text',{x:L-8,y:LT+LH/2+4,'text-anchor':'end','font-size':12,fill:css('--muted')},'전환율'));
-    s.appendChild(el('text',{x:L-8,y:LT+LH/2-12,'text-anchor':'end','font-size':12,fill:css('--muted')},'시작'));
+    s.appendChild(el('text',{x:L-8,y:LT+LH/2+4,'text-anchor':'end','font-size':PHONE.matches?15:12,fill:css('--muted')},'전환율'));
+    s.appendChild(el('text',{x:L-8,y:LT+LH/2-(PHONE.matches?14:12),'text-anchor':'end','font-size':PHONE.matches?15:12,fill:css('--muted')},'시작'));
     s.appendChild(el('line',{x1:L,x2:W-8,y1:LT+LH+16,y2:LT+LH+16,stroke:css('--line')||'#ddd','stroke-width':1,'stroke-dasharray':'3 4'}));
     s.appendChild(el('path',{d:pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+Y(p[1]).toFixed(1)).join(' '),fill:'none',stroke:css('--gh'),'stroke-width':2.5,'stroke-linejoin':'round'}));
     pts.forEach((p,i)=>{const last=i===pts.length-1;s.appendChild(el('circle',{cx:p[0],cy:Y(p[1]),r:last?4.5:3.5,fill:css('--gh')}));
@@ -496,8 +495,8 @@ function showMonth(i){
    <div><span class="k">추정 순이익 (세전)</span>${PREP(i)?'<span class="v na">개원 준비</span><span class="d flat">비교에서 제외</span>':`<span class="v">${m.net<0?'적자':W0(m.net)}<small>${m.net<0?W0(-m.net)+'만원':'만원'}</small></span><span class="d flat">매출의 ${m.net<0?'−':''}${Math.round(Math.abs(m.net)/m.R*100)}%</span>`}</div>
    <div><span class="k">내원</span>${vis==null?'<span class="v na">미입력</span><span class="d flat">내원 수를 아직 안 넣음</span>':`<span class="v">${vis}<small>명</small></span><span class="d flat">${PREP(i)?'9월 30일 하루 진료':`하루 약 ${Math.round(vis/days)}명 (진료 ${days}일${dayKnown?'':' 추정'})`}</span>`}</div>
    <div><span class="k">성장호르몬 신규 시작</span>${st==null?'<span class="v na">미입력</span>':`<span class="v">${st}<small>명</small></span>`}<span class="d flat">성장호르몬 매출 ${W0(GH[i]*100)}만</span></div>
-   <div><span class="k">초진 (골연령 촬영)</span>${ba==null?'<span class="v na">미입력</span>':`<span class="v">${ba}<small>건</small></span><span class="d flat">${PREP(i)?'':st!=null&&ba>0?'성장호르몬 전환율 '+Math.round(st/ba*100)+'%':'전환율 계산 불가'}${pba&&st!=null?' · 전월 초진 대비 '+Math.round(st/pba*100)+'%':''}</span>`}</div>
-   <div><span class="k">하루 매출</span>${days?`<span class="v">${W0(REV[i]*100/days)}<small>만원</small></span><span class="d flat">${PREP(i)?'9월 30일 하루 진료':`진료 ${days}일${dayKnown?'':' (추정)'}`}</span>`:'<span class="v na">미입력</span>'}</div>
+   <div><span class="k">초진 (골연령 촬영)</span>${ba==null?'<span class="v na">미입력</span>':`<span class="v">${ba}<small>건</small></span><span class="d flat">${PREP(i)?'':st!=null&&ba>0?'전환율 '+Math.round(st/ba*100)+'%':'전환율 계산 불가'}${pba&&st!=null?' · 전월 초진 대비 '+Math.round(st/pba*100)+'%':''}</span>`}</div>
+   <div><span class="k">하루 매출</span>${days?`<span class="v">${W0(REV[i]*100/days)}<small>만원</small></span><span class="d flat">${PREP(i)?'9월 30일 하루 진료':dayKnown?'매출 ÷ 진료일':'진료일 추정'}</span>`:'<span class="v na">미입력</span>'}</div>
   </div>
   <div><div class="mix"><i style="width:${m.G/m.R*100}%;background:var(--gh)"></i><i style="width:${m.P/m.R*100}%;background:var(--puberty)"></i><i style="width:${m.O/m.R*100}%;background:var(--other)"></i></div>
    <div class="legend"><span><i class="sw" style="background:var(--gh)"></i>성장호르몬 ${Math.round(m.G/m.R*100)}%</span><span><i class="sw" style="background:var(--puberty)"></i>사춘기 지연제 ${Math.round(m.P/m.R*100)}%</span><span><i class="sw" style="background:var(--other)"></i>그 외 ${Math.round(m.O/m.R*100)}%</span></div></div>
@@ -574,8 +573,8 @@ function drawSim(){
   const r=simRun(p);
   // 누적: payFrom(투자 회수 시작 달) 이후 실적 순이익 + 시뮬레이션
   let cum=0;for(let i=0;i<=LAST;i++)if(MK[i]>=(SIMBASE.payFrom||MK[0]))cum+=model(i).net;
-  const inv=SIMBASE.invest*10000;let hit=null,goal=null;
-  r.forEach(o=>{cum+=o.net;o.cum=cum;if(hit==null&&cum>=inv)hit=o;if(goal==null&&o.R>=500)goal=o});
+  const inv=SIMBASE.invest*10000;let hit=null;
+  r.forEach(o=>{cum+=o.net;o.cum=cum;if(hit==null&&cum>=inv)hit=o});
   const capEl=document.getElementById('simCap');if(capEl){const c26=SIMBASE.cap*SIMBASE.days*SIMBASE.conv/100,c27=SIMBASE.capPA*SIMBASE.days*SIMBASE.conv/100,nc=r.filter(o=>o.capped).length;
     capEl.innerHTML=`초진 한계: 하루 ${SIMBASE.cap}명(PA 있으면 ${SIMBASE.capPA}명) × 월 ${SIMBASE.days}일 × 전환율 ${SIMBASE.conv}% → 신규 시작 최대 월 ${Math.round(c26)}명(2027년~ ${Math.round(c27)}명)`+(nc?` · <b style="color:var(--warn)">${nc}개월은 한계에 걸려 잘림</b>`:' · 지금 조건은 한계 안')}
   const y27=r.filter(o=>o.y===2027),tR=y27.reduce((a,o)=>a+o.R,0),tN=y27.reduce((a,o)=>a+o.net,0);
@@ -602,7 +601,7 @@ function drawSim(){
     if(i===n-1||i===act.length-1)s.appendChild(el('text',{x:X(i)+bw/2,y:Y(v)-8,'text-anchor':'middle','font-size':14,'font-weight':700,fill:css('--fg')},fmt(b.R/100,2)+'억'));});
   s.appendChild(el('path',{d,fill:'none',stroke:css('--fg'),'stroke-width':2,'stroke-linejoin':'round'}));
   // 표
-  let h=`<thead><tr><th>월</th><th class="x">초진</th><th>신규 시작</th><th>매출</th><th class="x">성장호르몬</th><th class="x">그 외·수액</th><th class="x">활성 GH</th><th>순이익</th><th class="x">누적 순이익</th><th>통장 순잔액</th></tr></thead><tbody>`;
+  let h=`<thead><tr><th>월</th><th class="x">초진</th><th><span class="x">신규 </span>시작</th><th>매출</th><th class="x">성장호르몬</th><th class="x">그 외·수액</th><th class="x">활성 GH</th><th>순이익</th><th class="x">누적 순이익</th><th>통장 순잔액</th></tr></thead><tbody>`;
   const df=CASH.defer||null,dd=df?DRUG.find(d=>d[0].startsWith(df.drug)):null,dShare=dd&&GH[LAST]>0?dd[1]/GH[LAST]:0,lot=df?(df.pay||df.units*df.unitCost):0; // 후불 약: 성장호르몬 매출 중 비중으로 그 달 판매 개수를 추정
   let bal=CASH.start,tank=0,paid1=false;r.forEach(o=>{const k=o.y+'-'+String(o.m).padStart(2,'0');o.outs=[];if(CASH.out[k])o.outs.push(CASH.out[k]);
     const n=df?o.gh*100*dShare/df.unitPrice:0,c=df?n*df.unitCost:0;o.defer=c;o.deferN=n;bal+=o.net+c; // 그 달 쓴 후불 약값은 통장에서 안 나감
@@ -615,8 +614,7 @@ function drawSim(){
 }
 document.addEventListener('input',e=>{const t=e.target;if(t.id&&t.id.startsWith('s_')){simP[t.id.slice(2)]=+t.value;document.querySelectorAll('.sim .chip').forEach(c=>c.setAttribute('aria-pressed','false'));drawSim()}});
 document.addEventListener('click',e=>{const c=e.target.closest('.sim .chip');if(!c)return;simP={...SIMP[c.dataset.p]};document.querySelectorAll('.sim .chip').forEach(x=>x.setAttribute('aria-pressed',String(x===c)));drawSim()});
-// ===== 하루 초진 부하 · 신규 1명당 마케팅비 · 투자 회수 (기존 데이터로 자동 계산) =====
-function mktAt(i){const it=fixFor(i).items.find(x=>x[0]==='마케팅');return it?it[1]:null}
+// ===== 투자 회수 (기존 데이터로 자동 계산) =====
 function drawPayback(){
   const box=document.getElementById('payBody');if(!box)return;
   const pf=SIMBASE.payFrom||MK[0];let cum=0,cnt=0;for(let i=0;i<=LAST;i++)if(MK[i]>=pf){cum+=model(i).net;cnt++}

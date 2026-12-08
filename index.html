@@ -343,7 +343,6 @@ button.item:active,a.item:active{transform:scale(.98)}
       <div class="apps">
         <button class="app" data-view="txt"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></svg></span><span class="lbl">결과 txt</span></button>
         <button class="app" data-view="pdf"><span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></span><span class="lbl">결과지 PDF</span></button>
-        <button class="app" data-view="growth"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 20h16M4 20V4"/><path d="M7 16c4-1 5.5-4 7.5-7.5S18 5 19.5 5"/></svg></span><span class="lbl">성장기록</span></button>
         <button class="app" data-view="docs"><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 20l1-4L16.5 5.5l3 3L9 19z"/><path d="M14.5 7.5l3 3"/></svg></span><span class="lbl">진료 서류</span></button>
         <button class="app" id="ba-open" type="button"><span class="ico"><svg viewBox="0 0 24 24"><path d="M8 21v-5.5M11 21v-7M14 21v-6M17 21v-4.5"/><path d="M8 15.5V8.5a1.5 1.5 0 0 1 3 0V13M11 11V5.5a1.5 1.5 0 0 1 3 0V13M14 12V7a1.5 1.5 0 0 1 3 0v8"/></svg></span><span class="lbl">키오름골연령</span></button>
       </div>
@@ -367,7 +366,7 @@ button.item:active,a.item:active{transform:scale(.98)}
         <button class="app misc" data-view="geo"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg></span><span class="lbl">동네 지표</span></button>
       </div>
     </section>
-    <p class="foot">마지막 수정 2026.12.08 · v60</p>
+    <p class="foot">마지막 수정 2026.12.08 · v61</p>
   </div></main>
 </div>
 
@@ -450,14 +449,16 @@ peak LH 9.95 (45분)
 
 <div id="v-pdf" class="view dview" hidden><div class="in">
   <div class="bar"><button class="back">‹ 자동화 허브</button><h2>결과지 PDF</h2></div>
-  <div class="intro"><span class="pill">운영 중</span><p>보호자용 결과지. 성장곡선 엑셀이 있으면 성장기록을 앞장에 합칩니다.</p></div>
+  <div class="intro"><span class="pill">운영 중</span><p>보호자용 결과지. 성장기록을 앞장에 합칩니다. 성장기록만 필요하면 "이름 성장곡선".</p></div>
   <div><div class="group-h">이렇게 말하세요</div><div class="group">
     <button class="copy" data-copy="PDF"><span class="v">이름 PDF</span></button>
+    <button class="copy" data-copy="성장곡선"><span class="v">이름 성장곡선</span></button>
     <div><div class="pv-h">양식 미리보기 <span>예시 환자 · 7쪽 · 옆으로 밀어서 보기</span></div><div class="strip" id="pdfstrip"><figure><img src="forms/pdf-1.jpg" alt="결과지 1쪽" loading="lazy"><figcaption>1/7 성장 기록</figcaption></figure><figure><img src="forms/pdf-2.jpg" alt="결과지 2쪽" loading="lazy"><figcaption>2/7 검사 소견</figcaption></figure><figure><img src="forms/pdf-3.jpg" alt="결과지 3쪽" loading="lazy"><figcaption>3/7 검사결과 ①</figcaption></figure><figure><img src="forms/pdf-4.jpg" alt="결과지 4쪽" loading="lazy"><figcaption>4/7 검사결과 ②</figcaption></figure><figure><img src="forms/pdf-5.jpg" alt="결과지 5쪽" loading="lazy"><figcaption>5/7 검사결과 ③</figcaption></figure><figure><img src="forms/pdf-6.jpg" alt="결과지 6쪽" loading="lazy"><figcaption>6/7 검사결과 ④</figcaption></figure><figure><img src="forms/pdf-7.jpg" alt="결과지 7쪽" loading="lazy"><figcaption>7/7 검사 안내</figcaption></figure></div><div class="dots" id="pdfdots"></div></div>
 </div></div>
   <div><div class="group-h">정보</div><div class="group">
     <div class="item"><span class="k">필요한 것</span><span class="v">원내 검사 결과(임상병리 데이터엑셀) · MAST는 씨젠 · 소아성장관리 엑셀</span></div>
     <div class="item path"><span class="k">저장 위치</span><span class="v">★ 검사결과 PDF파일\연도 결과\연도 월\</span></div>
+    <div class="item path"><span class="k">성장 엑셀</span><span class="v">★ 환자 성장곡선엑셀파일\연도\연도 월\</span></div>
   </div></div>
 </div></div>
 

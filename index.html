@@ -141,14 +141,15 @@ button.copy:active{background:var(--soft)}
 .pv-h{display:flex;justify-content:space-between;align-items:baseline;font-size:.78rem;font-weight:700;color:var(--muted);padding:0 0 6px}
 .pv-h span{font-weight:400}
 .memo{margin:0;background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:14px 16px;font-family:"Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;font-size:.8rem;line-height:1.55;white-space:pre;overflow:auto;max-height:420px;color:var(--fg)}
-.strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory;width:100%;max-width:100%;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-.strip figure{margin:0;flex:none;scroll-snap-align:start;display:grid;gap:4px;justify-items:center}
+.strip{display:flex;gap:12px;overflow-x:auto;padding:0 max(11%,calc(50% - 130px)) 8px;scroll-snap-type:x mandatory;scroll-behavior:smooth;width:100%;max-width:100%;box-sizing:border-box;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{margin:0;flex:0 0 78%;max-width:260px;scroll-snap-align:center;scroll-snap-stop:always;display:grid;gap:6px;justify-items:center}
 .strip figcaption{font-size:.72rem;color:var(--muted)}
 .dots{display:flex;justify-content:center;gap:6px;padding-top:6px}
 .dots i{width:7px;height:7px;border-radius:50%;background:var(--hair);transition:background .15s}
 .dots i.on{background:var(--teal)}
 .strip img,.one img{display:block;border-radius:8px;border:1px solid var(--hair);background:#fff;cursor:zoom-in}
-.strip img{height:250px;width:auto;max-width:none}
+.strip img{width:100%;height:auto;aspect-ratio:745/1054;max-width:none}
 .one img{width:100%;height:auto}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pair figure{margin:0;display:grid;gap:4px}
@@ -366,7 +367,7 @@ button.item:active,a.item:active{transform:scale(.98)}
         <button class="app misc" data-view="geo"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg></span><span class="lbl">동네 지표</span></button>
       </div>
     </section>
-    <p class="foot">마지막 수정 2026.12.08 · v61</p>
+    <p class="foot">마지막 수정 2026.12.09 · v62</p>
   </div></main>
 </div>
 
@@ -453,7 +454,7 @@ peak LH 9.95 (45분)
   <div><div class="group-h">이렇게 말하세요</div><div class="group">
     <button class="copy" data-copy="PDF"><span class="v">이름 PDF</span></button>
     <button class="copy" data-copy="성장곡선"><span class="v">이름 성장곡선</span></button>
-    <div><div class="pv-h">양식 미리보기 <span>예시 환자 · 7쪽 · 옆으로 밀어서 보기</span></div><div class="strip" id="pdfstrip"><figure><img src="forms/pdf-1.jpg" alt="결과지 1쪽" loading="lazy"><figcaption>1/7 성장 기록</figcaption></figure><figure><img src="forms/pdf-2.jpg" alt="결과지 2쪽" loading="lazy"><figcaption>2/7 검사 소견</figcaption></figure><figure><img src="forms/pdf-3.jpg" alt="결과지 3쪽" loading="lazy"><figcaption>3/7 검사결과 ①</figcaption></figure><figure><img src="forms/pdf-4.jpg" alt="결과지 4쪽" loading="lazy"><figcaption>4/7 검사결과 ②</figcaption></figure><figure><img src="forms/pdf-5.jpg" alt="결과지 5쪽" loading="lazy"><figcaption>5/7 검사결과 ③</figcaption></figure><figure><img src="forms/pdf-6.jpg" alt="결과지 6쪽" loading="lazy"><figcaption>6/7 검사결과 ④</figcaption></figure><figure><img src="forms/pdf-7.jpg" alt="결과지 7쪽" loading="lazy"><figcaption>7/7 검사 안내</figcaption></figure></div><div class="dots" id="pdfdots"></div></div>
+    <div><div class="pv-h">양식 미리보기 <span>예시 환자 · 7쪽 · 한 장씩 넘겨 보기</span></div><div class="strip" id="pdfstrip"><figure><img src="forms/pdf-1.jpg" alt="결과지 1쪽" loading="lazy"><figcaption>1/7 성장 기록</figcaption></figure><figure><img src="forms/pdf-2.jpg" alt="결과지 2쪽" loading="lazy"><figcaption>2/7 검사 소견</figcaption></figure><figure><img src="forms/pdf-3.jpg" alt="결과지 3쪽" loading="lazy"><figcaption>3/7 검사결과 ①</figcaption></figure><figure><img src="forms/pdf-4.jpg" alt="결과지 4쪽" loading="lazy"><figcaption>4/7 검사결과 ②</figcaption></figure><figure><img src="forms/pdf-5.jpg" alt="결과지 5쪽" loading="lazy"><figcaption>5/7 검사결과 ③</figcaption></figure><figure><img src="forms/pdf-6.jpg" alt="결과지 6쪽" loading="lazy"><figcaption>6/7 검사결과 ④</figcaption></figure><figure><img src="forms/pdf-7.jpg" alt="결과지 7쪽" loading="lazy"><figcaption>7/7 검사 안내</figcaption></figure></div><div class="dots" id="pdfdots"></div></div>
 </div></div>
   <div><div class="group-h">정보</div><div class="group">
     <div class="item"><span class="k">필요한 것</span><span class="v">원내 검사 결과(임상병리 데이터엑셀) · MAST는 씨젠 · 소아성장관리 엑셀</span></div>
@@ -669,7 +670,7 @@ peak LH 9.95 (45분)
   var toast=document.getElementById('toast'),t;
   function show(m){toast.textContent=m;toast.classList.add('on');clearTimeout(t);t=setTimeout(function(){toast.classList.remove('on')},1400)}
   function sel(el){var r=document.createRange();r.selectNodeContents(el.querySelector('.v')||el);var s=getSelection();s.removeAllRanges();s.addRange(r);show('선택했어요. 길게 눌러 복사하세요')}
-  (function(){var s=document.getElementById('pdfstrip'),d=document.getElementById('pdfdots');if(!s||!d)return;var figs=s.querySelectorAll('figure');figs.forEach(function(){d.appendChild(document.createElement('i'))});function upd(){var k=0,best=1e9;figs.forEach(function(f,i){var dist=Math.abs(f.offsetLeft-s.scrollLeft);if(dist<best){best=dist;k=i}});d.querySelectorAll('i').forEach(function(el,i){el.classList.toggle('on',i===k)})}s.addEventListener('scroll',upd,{passive:true});upd()})();
+  (function(){var s=document.getElementById('pdfstrip'),d=document.getElementById('pdfdots');if(!s||!d)return;var figs=s.querySelectorAll('figure');figs.forEach(function(){d.appendChild(document.createElement('i'))});function upd(){var r=s.getBoundingClientRect(),c=r.left+r.width/2,k=0,best=1e9;figs.forEach(function(f,i){var b=f.getBoundingClientRect(),dist=Math.abs(b.left+b.width/2-c);if(dist<best){best=dist;k=i}});d.querySelectorAll('i').forEach(function(el,i){el.classList.toggle('on',i===k)})}s.addEventListener('scroll',upd,{passive:true});d.querySelectorAll('i').forEach(function(el,i){el.addEventListener('click',function(){figs[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})})});upd()})();
   var h=(location.hash||'').slice(1);
   if(valid(h)&&h!=='home'){open(h);replace({view:h,d:0},'#'+h)}else{replace({view:'home',d:0})}
   booted=true;

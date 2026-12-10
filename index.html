@@ -92,6 +92,7 @@ main .in{padding-block:6px 40px}
 .lbl{font-size:.84rem;font-weight:500;line-height:1.3;text-align:center;max-width:100%;overflow-wrap:anywhere}
 .lbl sup{font-size:.6rem;color:var(--teal);margin-left:1px}
 
+.hrtop{display:grid;grid-template-columns:1fr auto;gap:4px 8px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:14px 16px;border-color:var(--teal);background:var(--mint)}.hrtop b{font-size:.95rem}.hrtop span{font-size:.8rem;font-weight:700;color:var(--teal);font-variant-numeric:tabular-nums}.hrtop small{grid-column:1/-1;font-size:.78rem;color:var(--muted)}
 .ba-note{font-size:.75rem;color:var(--muted);text-align:center;margin:-8px 0 4px}
 .ba-note button{font:inherit;color:var(--teal);background:none;border:0;padding:4px 2px;text-decoration:underline;cursor:pointer}
 .foot{font-size:.75rem;color:var(--muted);text-align:center;padding-top:14px;margin:0}
@@ -339,6 +340,7 @@ button.item:active,a.item:active{transform:scale(.98)}
   </div></section>
 
   <main><div class="in">
+    <button class="sec hrtop" data-view="schedule" type="button"><b>📋 의료인력 인원수 신고</b><span id="hrtop-n"></span><small id="hrtop-next"></small></button>
     <section class="sec pc">
       <h2>검사결과 관리</h2>
       <div class="apps">
@@ -367,7 +369,7 @@ button.item:active,a.item:active{transform:scale(.98)}
         <button class="app misc" data-view="geo"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg></span><span class="lbl">동네 지표</span></button>
       </div>
     </section>
-    <p class="foot">마지막 수정 2026.12.10 · v63</p>
+    <p class="foot">마지막 수정 2026.12.10 · v64</p>
   </div></main>
 </div>
 
@@ -497,15 +499,6 @@ peak LH 9.95 (45분)
 
 <div id="v-schedule" class="view dview" hidden><div class="in">
   <div class="bar"><button class="back">‹ 자동화 허브</button><h2>일정</h2></div>
-  <div class="ck" id="ck27">
-    <h3>2027년 1월 검체검사 개편 준비 <span id="ck27n"></span></h3>
-    <label><input type="checkbox" data-c="c1"><span><b>씨젠 계약 현황 신고</b> · 12월 18일까지<small>hurb.or.kr → 공인인증서 로그인 → 현황신고·변경 → 특수운영기관 신고 → 검체검사 위·수탁기관 계약 현황 신고 → 행추가 → 임시저장 → 최종제출. 준비물: 씨젠 요양기호(10월 명세서에는 11370319, 계약서로 확인), 계약 시작·종료일, 담당자 이름·전화</small></span></label>
-    <label><input type="checkbox" data-c="c2"><span><b>씨젠에 MAST 재위탁 여부 확인</b><small>씨젠이 MAST를 다른 기관에 다시 맡기면 그 기관 요양기호·계약일도 같이 신고해야 해요</small></span></label>
-    <label><input type="checkbox" data-c="c3"><span><b>오름차트 새 청구 방식 확인</b><small>1월부터 위탁 검사는 코드 두 개(의원 몫 A·검사기관 몫 B)를 짝으로 청구하고 수탁기관 기호·의뢰일·짝 번호를 적어야 해요. 빠지면 심사불능. 업데이트 일정을 오름차트에 문의</small></span></label>
-    <label><input type="checkbox" data-c="c4"><span><b>원내 검사 본격 가동</b> · 12월<small>MAST만 씨젠, 나머지는 원내. IgE는 MAST에 들어 있어 따로 내지 않음</small></span></label>
-    <label><input type="checkbox" data-c="c5"><span><b>1월 첫 청구 결과 확인</b><small>MAST 청구가 심사불능 없이 들어갔는지, 의원 몫이 맞게 지급됐는지 확인</small></span></label>
-    <p>근거: 심평원 「검체검사 위·수탁 제도개편 및 청구방법 온라인 설명회」(2026.11). 체크는 이 폰에 저장돼요.</p>
-  </div>
   <div class="ck" id="ckhr">
     <h3>의료인력 인원수 신고 (퇴사 간호사 반영) <span id="ckhrn"></span></h3>
     <label><input type="checkbox" data-c="h1" checked><span><b>1차</b> · 간호사 3명(2026-05-01 입사) + 방사선사 1명(2026-06-02)<small>12/10 접수 · 접수번호 2026D11018423 · 심평원 처리대기</small></span></label>
@@ -514,6 +507,15 @@ peak LH 9.95 (45분)
     <label><input type="checkbox" data-c="h4"><span><b>4차</b> · 간호사 4명 / 2026-08-04 + 임상병리사 1명 / 2026-11-25<small>전달사항: 간호사 인원 변동(2026-08-04 입사, 3→4명) 및 임상병리사 입사(2026-11-25, 1명) 신고합니다.</small></span></label>
     <label><input type="checkbox" data-c="h5"><span><b>공단에 반영 완료 알리기</b><small>3차 처리완료 확인 뒤 연락. 처리가 늦으면 심평원 1644-2000(자원운영부)</small></span></label>
     <p>hurb.or.kr → 기관 계정(44300468) 로그인 → 현황신고·변경 → 인력현황 → 의료인력 인원수 신고 → 신규신고. 변경후 인원·적용일자만 넣고 나머지 칸은 비워둠(0 넣지 않기). 최종제출 탭에서 신고자·전화·전달사항 → 최종제출. 접수 뒤 '회수'는 누르지 않기(제출 취소됨). 앞 차수가 처리완료돼야 다음 차수 제출. 이름은 '키오름_의료인력_신고_정리.xlsx' 참고. 체크는 이 폰에 저장돼요.</p>
+  </div>
+  <div class="ck" id="ck27">
+    <h3>2027년 1월 검체검사 개편 준비 <span id="ck27n"></span></h3>
+    <label><input type="checkbox" data-c="c1"><span><b>씨젠 계약 현황 신고</b> · 12월 18일까지<small>hurb.or.kr → 공인인증서 로그인 → 현황신고·변경 → 특수운영기관 신고 → 검체검사 위·수탁기관 계약 현황 신고 → 행추가 → 임시저장 → 최종제출. 준비물: 씨젠 요양기호(10월 명세서에는 11370319, 계약서로 확인), 계약 시작·종료일, 담당자 이름·전화</small></span></label>
+    <label><input type="checkbox" data-c="c2"><span><b>씨젠에 MAST 재위탁 여부 확인</b><small>씨젠이 MAST를 다른 기관에 다시 맡기면 그 기관 요양기호·계약일도 같이 신고해야 해요</small></span></label>
+    <label><input type="checkbox" data-c="c3"><span><b>오름차트 새 청구 방식 확인</b><small>1월부터 위탁 검사는 코드 두 개(의원 몫 A·검사기관 몫 B)를 짝으로 청구하고 수탁기관 기호·의뢰일·짝 번호를 적어야 해요. 빠지면 심사불능. 업데이트 일정을 오름차트에 문의</small></span></label>
+    <label><input type="checkbox" data-c="c4"><span><b>원내 검사 본격 가동</b> · 12월<small>MAST만 씨젠, 나머지는 원내. IgE는 MAST에 들어 있어 따로 내지 않음</small></span></label>
+    <label><input type="checkbox" data-c="c5"><span><b>1월 첫 청구 결과 확인</b><small>MAST 청구가 심사불능 없이 들어갔는지, 의원 몫이 맞게 지급됐는지 확인</small></span></label>
+    <p>근거: 심평원 「검체검사 위·수탁 제도개편 및 청구방법 온라인 설명회」(2026.11). 체크는 이 폰에 저장돼요.</p>
   </div>
   <div class="group" id="schedlist"></div>
 </div></div>
@@ -977,7 +979,7 @@ var cs=box.querySelectorAll('input[data-c]');function cnt(){var n=0;[].forEach.c
 </script>
 <script>
 (function(){var box=document.getElementById('ckhr');if(!box)return;var K='kh-ckhr',S=null;try{S=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
-var cs=box.querySelectorAll('input[data-c]');function cnt(){var n=0;[].forEach.call(cs,function(c){if(c.checked)n++});document.getElementById('ckhrn').textContent=n+' / '+cs.length}
+var cs=box.querySelectorAll('input[data-c]');function cnt(){var n=0;[].forEach.call(cs,function(c){if(c.checked)n++});document.getElementById('ckhrn').textContent=n+' / '+cs.length;var t=document.getElementById('hrtop-n'),x=document.getElementById('hrtop-next');if(t)t.textContent=n+' / '+cs.length;if(x){var nx=null;[].forEach.call(cs,function(c){if(!nx&&!c.checked)nx=c});x.textContent=nx?'다음: '+nx.parentNode.querySelector('b').textContent+' ›':'모두 완료 ›';var top=document.querySelector('.hrtop');if(top)top.hidden=!nx}}
 [].forEach.call(cs,function(c){if(S)c.checked=!!S[c.getAttribute('data-c')];c.addEventListener('change',function(){var o={};[].forEach.call(cs,function(x){o[x.getAttribute('data-c')]=x.checked?1:0});try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}cnt()})});cnt()})();
 </script>
 <script>

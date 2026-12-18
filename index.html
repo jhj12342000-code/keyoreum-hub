@@ -17,9 +17,8 @@
 // title/sub: 일정 페이지 내용
 // 날짜가 지난 항목은 일정 페이지에서 흐리게, 홈 카드는 다음 일정으로 넘어감. 모두 지나면 카드 숨김.
 const EV=[
-  {date:'2027-01-01', label:'1/1',   card:'검체검사 개편 시행', stage:null, title:'검체검사 위·수탁 개편 시행', sub:'급여 검사 수가 인하 · 위탁 검사는 의원 몫 25%(조건부 +10%)만 지급 · 새 청구 코드(A·B 짝)'},
-  {date:'2027-03-02', label:'방학 뒤',   card:'輸入確認証 6개월분 가능 여부 확인', stage:null, title:'輸入確認証(薬監証明) 확인', sub:'기존 일본 환자 다음 방문 때 영문 처방서로 신청 시험 · 간토신에쓰 후생국(048-740-0800)에 6개월분·정상아 적용 여부 문의'},
-  {date:'2027-03-02', label:'방학 뒤', card:'메디컬코리아 2027 확인',  stage:null, title:'메디컬코리아 2027 일정 확인', sub:'보건산업진흥원 공고 확인 → 일반 참관 등록 (3월 코엑스, 휴진일에 방문)'}
+  {date:'2026-12-22', label:'12/22', card:'오늘 출력할 결과지 폴더 시작', stage:null, title:'"오늘 출력할 결과지" 폴더 시작', sub:'예약표를 보내면 그날 환자의 결과지 PDF를 날짜 폴더에 모아 둠 · 간호사는 그 폴더를 통째로 인쇄'},
+  {date:'2027-01-01', label:'1/1',   card:'검체검사 개편 시행', stage:null, title:'검체검사 위·수탁 개편 시행', sub:'급여 검사 수가 인하 · 위탁 검사는 의원 몫 25%(조건부 +10%)만 지급 · 새 청구 코드(A·B 짝)'}
 ];
 // 매달 10일 '현황판 지난달 숫자 반영'은 자동으로 붙음(다음 2회). 날짜는 'YYYY-MM-DD'.
 var BOARD_DONE='2026-11'; // 현황판에 반영이 끝난 마지막 달 — board.html 갱신할 때 같이 올림
@@ -365,7 +364,7 @@ button.item:active,a.item:active{transform:scale(.98)}
     </section>
 
     <button class="sec morerow" data-view="later" type="button"><b>그 외</b><small>설정 · 검사 손익 · 안내 자료</small><i>›</i></button>
-    <p class="foot">마지막 수정 2026.12.17 · v66</p>
+    <p class="foot">마지막 수정 2026.12.19 · v67</p>
   </div></main>
 </div>
 
@@ -454,7 +453,7 @@ peak LH 9.95 (45분)
 </div></div>
   <div><div class="group-h">정보</div><div class="group">
     <div class="item"><span class="k">필요한 것</span><span class="v">원내 검사 결과(★ 임상병리 데이터엑셀 진료실) · MAST는 씨젠 · 소아성장관리 엑셀</span></div>
-    <div class="item"><span class="k">자동 생성</span><span class="v">화~토 오전 10시~저녁 8시 매시간 · 엑셀이 바뀌고 2시간 뒤</span></div>
+    <div class="item"><span class="k">자동 생성</span><span class="v">화~토 오전 10시~저녁 8시 매시간 · 엑셀이 바뀌고 2시간 뒤 · 원장 PC의 Claude 앱이 켜져 있어야 함</span></div>
     <div class="item path"><span class="k">저장 위치</span><span class="v">★ 검사결과 PDF파일\연도 결과\연도 월\</span></div>
     <div class="item path"><span class="k">성장 엑셀</span><span class="v">★ 환자 성장곡선엑셀파일\연도\연도 월\</span></div>
   </div></div>
@@ -509,6 +508,7 @@ peak LH 9.95 (45분)
     <div class="item path"><span class="k">결과 엑셀</span><span class="v">★ 임상병리 데이터엑셀 진료실\</span></div>
     <div class="item path"><span class="k">결과지 PDF</span><span class="v">★ 검사결과 PDF파일\연도 결과\연도 월\</span></div>
     <div class="item"><span class="k">자동 생성</span><span class="v">화~토 오전 10시~저녁 8시 매시간 확인 · 엑셀이 바뀌고 2시간 뒤 만듦 · 자극검사는 시간대 결과가 다 찬 뒤</span></div>
+    <div class="item"><span class="k">안 만들어질 때</span><span class="v">원장 PC가 켜져 있고 Claude 앱이 열려 있는지 확인 (꺼져 있으면 일시 정지됨)</span></div>
     <div class="item"><span class="k">고쳐진 결과</span><span class="v">엑셀이 PDF보다 나중에 바뀌면 다시 만들어 덮어쓰고 "갱신"으로 알림</span></div>
     <div class="item"><span class="k">씨젠</span><span class="v">MAST만 위탁</span></div>
   </div>
